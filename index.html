@@ -63,6 +63,7 @@ h2::after{content:"";display:block;width:54px;height:4px;background:var(--accent
 .count{position:absolute;inset-inline-end:10px;bottom:10px;background:rgba(0,0,0,.65);color:#fff;border-radius:999px;padding:2px 12px;font-size:.8rem}
 .cb{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
 .cb h3{margin:0;font-size:1.1rem}.cb p{margin:0;color:var(--muted);flex:1;font-size:.95rem}
+.cb p.role{flex:none;border-inline-start:3px solid var(--accent);padding-inline-start:12px;color:var(--text)}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 14px;font-size:.85rem;font-weight:600}
 .acts2{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
@@ -163,8 +164,8 @@ header nav{flex:1;min-width:0;justify-content:flex-end}
 var DATA=JSON.parse(JSON.stringify(window.DEFAULT_DATA)),isOwner=false,PH={};function isFile(i){return /^images\/[\w\/-]+\.(webp|jpe?g|png)$/.test(i)}function ph(i){return PH[i]||(isFile(i)?i:'')}
 function $(s){return document.querySelector(s)}
 var LANG='en';try{var _l=localStorage.getItem('hm-lang');if(_l==='ar'||_l==='en')LANG=_l}catch(e){}
-var U={en:{about:'About',exp:'Experience',proj:'Projects',skills:'Skills',contact:'Contact',sw:'العربية',eb:'MEP Engineer',rot:['Electrical Power','Light Current Systems','Lighting Design','Site Supervision'],view:'View projects',touch:'Get in touch',cv:'⬇ Download CV',what:'What I do',whatk:'Core areas of my work across healthcare, laboratory and governmental projects.',yrs:'Years of experience',mp:'Major projects',beds:'Hospital beds across projects',major:'Major Projects',majork:'Selected work with Massoud Consulting Group (MCG).',none:'No projects yet.',expk:'Career path so far.',edu:'Education',certs:'Certifications',langs:'Languages',info:'Additional Information',tech:'Technical Skills',lets:'Let’s work together',letsk:'Reach out about a project or an opportunity.',links:'Links',photos:' photos',nophoto:'Photos coming soon'},
-ar:{about:'نبذة',exp:'الخبرة',proj:'المشاريع',skills:'المهارات',contact:'تواصل',sw:'English',eb:'مهندس MEP',rot:['توزيع القوى','التيار الخفيف','تصميم الإنارة','الإشراف على التنفيذ'],view:'شوف المشاريع',touch:'تواصل معايا',cv:'⬇ تحميل السيرة الذاتية',what:'مجالات عملي',whatk:'المجالات الأساسية لشغلي في المشاريع الصحية والمعملية والحكومية.',yrs:'سنين خبرة',mp:'مشاريع كبرى',beds:'سرير مستشفى في المشاريع',major:'أهم المشاريع',majork:'مشاريع مختارة مع مجموعة مسعود الاستشارية (MCG).',none:'لا توجد مشاريع بعد.',expk:'المسار المهني.',edu:'التعليم',certs:'الشهادات',langs:'اللغات',info:'معلومات إضافية',tech:'المهارات الفنية',lets:'خلّينا نشتغل سوا',letsk:'تواصل معايا بخصوص مشروع أو فرصة عمل.',links:'روابط',photos:' صور',nophoto:'الصور قريبًا'}};
+var U={en:{about:'About',exp:'Experience',proj:'Projects',skills:'Skills',contact:'Contact',sw:'العربية',eb:'MEP Engineer',rot:['Electrical Power','Light Current Systems','Lighting Design','Site Supervision'],view:'View projects',touch:'Get in touch',cv:'⬇ Download CV',what:'What I do',whatk:'Core areas of my work across healthcare, laboratory and governmental projects.',yrs:'Years of experience',mp:'Major projects',beds:'Hospital beds across projects',major:'Major Projects',majork:'Selected work with Massoud Consulting Group (MCG).',none:'No projects yet.',expk:'Career path so far.',edu:'Education',certs:'Certifications',langs:'Languages',info:'Additional Information',tech:'Technical Skills',lets:'Let’s work together',letsk:'Reach out about a project or an opportunity.',links:'Links',photos:' photos',nophoto:'Photos coming soon',role:'My role:'},
+ar:{about:'نبذة',exp:'الخبرة',proj:'المشاريع',skills:'المهارات',contact:'تواصل',sw:'English',eb:'مهندس MEP',rot:['توزيع القوى','التيار الخفيف','تصميم الإنارة','الإشراف على التنفيذ'],view:'شوف المشاريع',touch:'تواصل معايا',cv:'⬇ تحميل السيرة الذاتية',what:'مجالات عملي',whatk:'المجالات الأساسية لشغلي في المشاريع الصحية والمعملية والحكومية.',yrs:'سنين خبرة',mp:'مشاريع كبرى',beds:'سرير مستشفى في المشاريع',major:'أهم المشاريع',majork:'مشاريع مختارة مع مجموعة مسعود الاستشارية (MCG).',none:'لا توجد مشاريع بعد.',expk:'المسار المهني.',edu:'التعليم',certs:'الشهادات',langs:'اللغات',info:'معلومات إضافية',tech:'المهارات الفنية',lets:'خلّينا نشتغل سوا',letsk:'تواصل معايا بخصوص مشروع أو فرصة عمل.',links:'روابط',photos:' صور',nophoto:'الصور قريبًا',role:'دوري:'}};
 function u(k){return U[LANG][k]}
 function A(k){if(LANG==='ar'){var v=DATA[k+'_ar'];if(v&&v.length)return v}return DATA[k]}
 function PA(p,k){if(LANG==='ar'){var v=p[k+'_ar'];if(v&&v.length)return v}return p[k]}
@@ -181,7 +182,7 @@ function tl(list){return '<div class="tl">'+list.map(function(x){return '<div cl
 function card(p,i){
   var im=imgs(p);
   var cover=im.length?'<div class="pimg" data-open="'+i+'" style="background-image:url(\''+ph(im[0])+'\')">'+(im.length>1?'<span class="count">'+im.length+u('photos')+'</span>':'')+'</div>':'<div class="pimg ph">'+BLD+'<small>'+esc(u('nophoto'))+'</small></div>';
-  return '<div class="card">'+cover+'<div class="cb">'+chips(PA(p,'tags'))+'<h3>'+esc(PA(p,'title'))+'</h3><p>'+esc(PA(p,'desc'))+'</p>'
+  return '<div class="card">'+cover+'<div class="cb">'+chips(PA(p,'tags'))+'<h3>'+esc(PA(p,'title'))+'</h3><p>'+esc(PA(p,'desc'))+'</p>'+(PA(p,'role')?'<p class="role"><b>'+esc(u('role'))+'</b> '+esc(PA(p,'role'))+'</p>':'')
     +(isOwner?'<div class="acts2"><label class="mini">＋ Photos<input type="file" accept="image/*" multiple hidden data-up="'+i+'"></label><button class="del" data-edit="'+i+'">Edit</button><button class="del" data-del="'+i+'">Delete project</button></div>':'')+'</div></div>';
 }
 function render(){
@@ -286,7 +287,7 @@ async function dlCV(){
   tx(d.links.map(function(l){return /^https?:/.test(l.url)?l.url:l.label}).join('   |   '),9,'normal',[90,100,110]);
   hd('Professional Summary');tx(d.bio,10);
   hd('Work Experience');blocks(d.experience);
-  hd('Major Projects');d.projects.forEach(function(p){y+=4;tx(p.title,10.5,'bold');tx(p.desc,10)});
+  hd('Major Projects');d.projects.forEach(function(p){y+=4;tx(p.title,10.5,'bold');tx(p.desc,10);if(p.role)tx('Role: '+p.role,10)});
   hd('Education');blocks(d.education);
   hd('Technical Skills');tx(d.skills.join(', '),10);
   hd('Certifications');d.certs.forEach(function(c){tx('- '+c,10)});

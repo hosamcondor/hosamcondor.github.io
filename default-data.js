@@ -162,6 +162,8 @@ window.DEFAULT_DATA = {
     "MCG"
    ],
    "images": [],
+   "role": "MV switchgear (13 panels): submittal approval, delivery inspection and supervision of execution.",
+   "role_ar": "موزع الجهد المتوسط (13 خلية): الاعتماد والاستلام والإشراف على التنفيذ.",
    "gallery": [
     "images/forensic/01-grand-stair.webp",
     "images/forensic/12-switchgear-installed.webp",
