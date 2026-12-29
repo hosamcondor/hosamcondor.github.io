@@ -164,6 +164,11 @@ window.DEFAULT_DATA = {
    "images": [],
    "gallery": [
     "images/forensic/01-grand-stair.webp",
+    "images/forensic/12-switchgear-installed.webp",
+    "images/forensic/13-switchgear-front.webp",
+    "images/forensic/14-battery-charger.webp",
+    "images/forensic/10-switchgear-delivery.webp",
+    "images/forensic/11-switchgear-before-install.webp",
     "images/forensic/02-atrium.webp",
     "images/forensic/03-atrium-stairs.webp",
     "images/forensic/04-atrium-lighting.webp",
@@ -290,4 +295,20 @@ window.DEFAULT_DATA = {
   "رخصة قيادة",
   "مستعد للعمل في أي مكان"
  ]
+};
+window.PHOTO_CAPTIONS = {
+ "images/forensic/01-grand-stair.webp": {"en": "Main lobby and grand stair", "ar": "البهو والسلم الرئيسي"},
+ "images/forensic/12-switchgear-installed.webp": {"en": "MV switchgear after installation", "ar": "موزع الجهد المتوسط بعد التركيب"},
+ "images/forensic/13-switchgear-front.webp": {"en": "MV switchgear line-up, 13 panels", "ar": "موزع الجهد المتوسط، 13 خلية"},
+ "images/forensic/14-battery-charger.webp": {"en": "Battery bank and charger", "ar": "البطاريات والشاحن"},
+ "images/forensic/10-switchgear-delivery.webp": {"en": "Switchgear arriving on site", "ar": "وصول الموزع للموقع"},
+ "images/forensic/11-switchgear-before-install.webp": {"en": "Switchgear in the room before installation", "ar": "الموزع داخل الغرفة قبل التركيب"},
+ "images/forensic/02-atrium.webp": {"en": "Main lobby", "ar": "البهو الرئيسي"},
+ "images/forensic/03-atrium-stairs.webp": {"en": "Lobby from the upper level", "ar": "البهو من الدور العلوي"},
+ "images/forensic/04-atrium-lighting.webp": {"en": "Lobby lighting", "ar": "إنارة البهو"},
+ "images/forensic/05-ground-lobby.webp": {"en": "Ground floor lobby", "ar": "بهو الدور الأرضي"},
+ "images/forensic/06-wood-hall.webp": {"en": "Hall lighting", "ar": "إنارة القاعة"},
+ "images/forensic/07-office.webp": {"en": "Office space", "ar": "فراغ مكتبي"},
+ "images/forensic/08-corridor.webp": {"en": "Corridor", "ar": "ممر"},
+ "images/forensic/09-admin-corridor.webp": {"en": "Administrative corridor", "ar": "ممر إداري"}
 };

@@ -173,6 +173,7 @@ function setLang(l){LANG=l;try{localStorage.setItem('hm-lang',l)}catch(e){}apply
 var BLD='<svg viewBox="0 0 200 110" aria-hidden="true"><g fill="none" stroke="#f2a900" stroke-width="1.6"><path d="M4 104H196"/><rect x="18" y="38" width="62" height="66"/><rect x="86" y="18" width="44" height="86"/><rect x="136" y="56" width="50" height="48"/><path d="M18 60H80M18 82H80M86 40H130M86 62H130M86 84H130M136 76H186"/><path d="M40 104V92H58V104M100 104V94H116V104"/></g><g fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1"><path d="M30 8V18M30 8H70M108 4V18"/></g></svg>';
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function okId(i){return /^[A-Za-z0-9]{10,40}$/.test(i)}
+function capt(i){var c=(window.PHOTO_CAPTIONS||{})[i];return c?c[LANG]||c.en:''}
 function imgs(p){return (p.images||[]).filter(okId).concat((p.gallery||[]).filter(isFile))}
 function lk(t){return DATA.links.filter(function(x){return x.url.indexOf(t)===0})[0]||{label:'',url:'#'}}
 function chips(l){return '<div class="chips">'+(l||[]).map(function(s){return '<span class="chip">'+esc(s)+'</span>'}).join('')+'</div>'}
@@ -297,7 +298,7 @@ function lb(pi,k){
   var p=DATA.projects[pi],im=imgs(p); if(!im.length) return;
   k=(k+im.length)%im.length;
   var o=$('.lightbox')||document.createElement('div'); o.className='lightbox';
-  o.innerHTML='<button class="x" data-c>✕</button><button class="nv pv" data-n="-1">‹</button><img src="'+ph(im[k])+'" alt="'+esc(PA(p,'title'))+'"><button class="nv nx" data-n="1">›</button><div class="cap">'+esc(PA(p,'title'))+' · '+(k+1)+'/'+im.length+(isOwner?' · <button class="del" data-rm>Remove photo</button>':'')+'</div>';
+  o.innerHTML='<button class="x" data-c>✕</button><button class="nv pv" data-n="-1">‹</button><img src="'+ph(im[k])+'" alt="'+esc(PA(p,'title'))+'"><button class="nv nx" data-n="1">›</button><div class="cap">'+(capt(im[k])?esc(capt(im[k]))+'<br>':'')+esc(PA(p,'title'))+' · '+(k+1)+'/'+im.length+(isOwner?' · <button class="del" data-rm>Remove photo</button>':'')+'</div>';
   document.body.appendChild(o);
   o.onclick=function(e){var t=e.target;
     if(t===o||t.hasAttribute('data-c')) o.remove();
