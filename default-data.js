@@ -162,6 +162,17 @@ window.DEFAULT_DATA = {
     "MCG"
    ],
    "images": [],
+   "gallery": [
+    "images/forensic/01-grand-stair.webp",
+    "images/forensic/02-atrium.webp",
+    "images/forensic/03-atrium-stairs.webp",
+    "images/forensic/04-atrium-lighting.webp",
+    "images/forensic/05-ground-lobby.webp",
+    "images/forensic/06-wood-hall.webp",
+    "images/forensic/07-office.webp",
+    "images/forensic/08-corridor.webp",
+    "images/forensic/09-admin-corridor.webp"
+   ],
    "title_ar": "مقر الطب الشرعي، مدينة بدر",
    "desc_ar": "33,733 م². مبنى إداري، مبنى التشريح، معامل كيميائية وطبية، مبنى لوجستي، مسجد.",
    "tags_ar": [

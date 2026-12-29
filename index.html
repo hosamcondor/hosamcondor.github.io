@@ -160,7 +160,7 @@ header nav{flex:1;min-width:0;justify-content:flex-end}
 <script type="module" src="load-site.js"></script>
 <div id="app"></div>
 <script>
-var DATA=JSON.parse(JSON.stringify(window.DEFAULT_DATA)),isOwner=false,PH={};function ph(i){return PH[i]||''}
+var DATA=JSON.parse(JSON.stringify(window.DEFAULT_DATA)),isOwner=false,PH={};function isFile(i){return /^images\/[\w\/-]+\.(webp|jpe?g|png)$/.test(i)}function ph(i){return PH[i]||(isFile(i)?i:'')}
 function $(s){return document.querySelector(s)}
 var LANG='en';try{var _l=localStorage.getItem('hm-lang');if(_l==='ar'||_l==='en')LANG=_l}catch(e){}
 var U={en:{about:'About',exp:'Experience',proj:'Projects',skills:'Skills',contact:'Contact',sw:'العربية',eb:'MEP Engineer',rot:['Electrical Power','Light Current Systems','Lighting Design','Site Supervision'],view:'View projects',touch:'Get in touch',cv:'⬇ Download CV',what:'What I do',whatk:'Core areas of my work across healthcare, laboratory and governmental projects.',yrs:'Years of experience',mp:'Major projects',beds:'Hospital beds across projects',major:'Major Projects',majork:'Selected work with Massoud Consulting Group (MCG).',none:'No projects yet.',expk:'Career path so far.',edu:'Education',certs:'Certifications',langs:'Languages',info:'Additional Information',tech:'Technical Skills',lets:'Let’s work together',letsk:'Reach out about a project or an opportunity.',links:'Links',photos:' photos',nophoto:'Photos coming soon'},
@@ -173,7 +173,7 @@ function setLang(l){LANG=l;try{localStorage.setItem('hm-lang',l)}catch(e){}apply
 var BLD='<svg viewBox="0 0 200 110" aria-hidden="true"><g fill="none" stroke="#f2a900" stroke-width="1.6"><path d="M4 104H196"/><rect x="18" y="38" width="62" height="66"/><rect x="86" y="18" width="44" height="86"/><rect x="136" y="56" width="50" height="48"/><path d="M18 60H80M18 82H80M86 40H130M86 62H130M86 84H130M136 76H186"/><path d="M40 104V92H58V104M100 104V94H116V104"/></g><g fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1"><path d="M30 8V18M30 8H70M108 4V18"/></g></svg>';
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function okId(i){return /^[A-Za-z0-9]{10,40}$/.test(i)}
-function imgs(p){return (p.images||[]).filter(okId)}
+function imgs(p){return (p.images||[]).filter(okId).concat((p.gallery||[]).filter(isFile))}
 function lk(t){return DATA.links.filter(function(x){return x.url.indexOf(t)===0})[0]||{label:'',url:'#'}}
 function chips(l){return '<div class="chips">'+(l||[]).map(function(s){return '<span class="chip">'+esc(s)+'</span>'}).join('')+'</div>'}
 function tl(list){return '<div class="tl">'+list.map(function(x){return '<div class="tli"><div class="meta">'+esc(x.period)+'</div><h3>'+esc(x.role)+'</h3><div class="org">'+esc(x.org)+'</div>'+(x.desc?'<p>'+esc(x.desc)+'</p>':'')+(x.points&&x.points.length?'<ul>'+x.points.map(function(p){return '<li>'+esc(p)+'</li>'}).join('')+'</ul>':'')+'</div>'}).join('')+'</div>'}
@@ -297,7 +297,7 @@ function lb(pi,k){
   var p=DATA.projects[pi],im=imgs(p); if(!im.length) return;
   k=(k+im.length)%im.length;
   var o=$('.lightbox')||document.createElement('div'); o.className='lightbox';
-  o.innerHTML='<button class="x" data-c>✕</button><button class="nv pv" data-n="-1">‹</button><img src="'+ph(im[k])+'" alt="'+esc(p.title)+'"><button class="nv nx" data-n="1">›</button><div class="cap">'+esc(p.title)+' · '+(k+1)+'/'+im.length+(isOwner?' · <button class="del" data-rm>Remove photo</button>':'')+'</div>';
+  o.innerHTML='<button class="x" data-c>✕</button><button class="nv pv" data-n="-1">‹</button><img src="'+ph(im[k])+'" alt="'+esc(PA(p,'title'))+'"><button class="nv nx" data-n="1">›</button><div class="cap">'+esc(PA(p,'title'))+' · '+(k+1)+'/'+im.length+(isOwner?' · <button class="del" data-rm>Remove photo</button>':'')+'</div>';
   document.body.appendChild(o);
   o.onclick=function(e){var t=e.target;
     if(t===o||t.hasAttribute('data-c')) o.remove();
