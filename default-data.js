@@ -453,12 +453,18 @@ function tidy(o) {
   if (o && typeof o === 'object') { var r = {}; Object.keys(o).forEach(function (k) { r[k] = tidy(o[k]) }); return r }
   return o;
 }
-window.DEFAULT_DATA = tidy(window.DEFAULT_DATA);
+// Content saved before rev 1 lacks this Arabic duty. The admin panel saves rev, so later edits to it are kept.
+function addDuty(d) {
+  var duty = 'الإشراف على تنفيذ الأعمال الميكانيكية مثل التكييف ومكافحة الحريق والصحي', job = (d.experience_ar || [])[0];
+  if (!d.rev && job && job.points && job.points.indexOf(duty) < 0) job.points.splice(Math.max(0, job.points.length - 1), 0, duty);
+  d.rev = 1; return d;
+}
+window.DEFAULT_DATA = addDuty(tidy(window.DEFAULT_DATA));
 // Saved content wins; fields the saved copy does not have yet come from DEFAULT_DATA.
 window.mergeData = function (saved) {
   var base = JSON.parse(JSON.stringify(window.DEFAULT_DATA)), byId = {};
   base.projects.forEach(function (p) { byId[p.id] = p });
-  var d = Object.assign({}, base, tidy(saved || {}));
+  var d = Object.assign({}, base, saved ? addDuty(tidy(saved)) : {});
   (d.projects || []).forEach(function (p) {
     var q = byId[p.id]; if (!q) return;
     ['title_ar', 'desc_ar', 'tags_ar'].forEach(function (k) { if (!p[k] || !p[k].length) p[k] = q[k] });
