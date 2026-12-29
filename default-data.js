@@ -1,4 +1,4 @@
-// Built-in copy of the site content: shown instantly while the saved content loads.
+// Built-in copy of the site content: shown instantly while the saved content loads. After editing, run: node build.js
 window.DEFAULT_DATA = {
  "name": "Hosam Maher",
  "title": "MEP Engineer · 10th of Ramadan, Egypt",
@@ -134,6 +134,28 @@ window.DEFAULT_DATA = {
    "tags_ar": [
     "صحي",
     "MCG"
+   ],
+   "role": "MEP Engineer with Massoud Consulting Group (MCG)",
+   "role_ar": "مهندس MEP في مجموعة مسعود الاستشارية (MCG)",
+   "scope": [
+    "MV/LV power distribution: design and review",
+    "Load calculations and panel schedules",
+    "Lighting design in DIALux",
+    "Light current: fire alarm, CCTV, data and access control",
+    "Shop drawings, submittals and material approvals",
+    "Quantity take-off and BOQ review",
+    "Coordination with HVAC, plumbing and architecture",
+    "Site supervision to specifications, Egyptian Code and IEC"
+   ],
+   "scope_ar": [
+    "توزيع القوى للجهد المتوسط والمنخفض: تصميم ومراجعة",
+    "حسابات الأحمال وجداول اللوحات",
+    "تصميم الإنارة باستخدام DIALux",
+    "التيار الخفيف: إنذار حريق وكاميرات وشبكات وتحكم في الدخول",
+    "اللوحات التنفيذية واعتمادات المقاولين والخامات",
+    "حصر الكميات ومراجعة المقايسات",
+    "التنسيق مع التكييف والصحي والمعماري",
+    "الإشراف على التنفيذ طبقًا للمواصفات والكود المصري و IEC"
    ]
   },
   {
@@ -150,6 +172,28 @@ window.DEFAULT_DATA = {
    "tags_ar": [
     "صحي",
     "MCG"
+   ],
+   "role": "MEP Engineer with Massoud Consulting Group (MCG)",
+   "role_ar": "مهندس MEP في مجموعة مسعود الاستشارية (MCG)",
+   "scope": [
+    "MV/LV power distribution: design and review",
+    "Load calculations and panel schedules",
+    "Lighting design in DIALux",
+    "Light current: fire alarm, CCTV, data and access control",
+    "Shop drawings, submittals and material approvals",
+    "Quantity take-off and BOQ review",
+    "Coordination with HVAC, plumbing and architecture",
+    "Site supervision to specifications, Egyptian Code and IEC"
+   ],
+   "scope_ar": [
+    "توزيع القوى للجهد المتوسط والمنخفض: تصميم ومراجعة",
+    "حسابات الأحمال وجداول اللوحات",
+    "تصميم الإنارة باستخدام DIALux",
+    "التيار الخفيف: إنذار حريق وكاميرات وشبكات وتحكم في الدخول",
+    "اللوحات التنفيذية واعتمادات المقاولين والخامات",
+    "حصر الكميات ومراجعة المقايسات",
+    "التنسيق مع التكييف والصحي والمعماري",
+    "الإشراف على التنفيذ طبقًا للمواصفات والكود المصري و IEC"
    ]
   },
   {
@@ -171,6 +215,26 @@ window.DEFAULT_DATA = {
    ],
    "role": "MV switchgear (13 panels): submittal approval, delivery inspection and supervision of execution.",
    "role_ar": "موزع الجهد المتوسط (13 خلية): الاعتماد والاستلام والإشراف على التنفيذ.",
+   "scope": [
+    "MV/LV power distribution: design and review",
+    "Load calculations and panel schedules",
+    "Lighting design in DIALux",
+    "Light current: fire alarm, CCTV, data and access control",
+    "Shop drawings, submittals and material approvals",
+    "Quantity take-off and BOQ review",
+    "Coordination with HVAC, plumbing and architecture",
+    "Site supervision to specifications, Egyptian Code and IEC"
+   ],
+   "scope_ar": [
+    "توزيع القوى للجهد المتوسط والمنخفض: تصميم ومراجعة",
+    "حسابات الأحمال وجداول اللوحات",
+    "تصميم الإنارة باستخدام DIALux",
+    "التيار الخفيف: إنذار حريق وكاميرات وشبكات وتحكم في الدخول",
+    "اللوحات التنفيذية واعتمادات المقاولين والخامات",
+    "حصر الكميات ومراجعة المقايسات",
+    "التنسيق مع التكييف والصحي والمعماري",
+    "الإشراف على التنفيذ طبقًا للمواصفات والكود المصري و IEC"
+   ],
    "gallery": [
     "images/forensic/01-grand-stair.webp",
     "images/forensic/12-switchgear-installed.webp",
@@ -204,6 +268,28 @@ window.DEFAULT_DATA = {
     "معامل",
     "حكومي",
     "MCG"
+   ],
+   "role": "MEP Engineer with Massoud Consulting Group (MCG)",
+   "role_ar": "مهندس MEP في مجموعة مسعود الاستشارية (MCG)",
+   "scope": [
+    "MV/LV power distribution: design and review",
+    "Load calculations and panel schedules",
+    "Lighting design in DIALux",
+    "Light current: fire alarm, CCTV, data and access control",
+    "Shop drawings, submittals and material approvals",
+    "Quantity take-off and BOQ review",
+    "Coordination with HVAC, plumbing and architecture",
+    "Site supervision to specifications, Egyptian Code and IEC"
+   ],
+   "scope_ar": [
+    "توزيع القوى للجهد المتوسط والمنخفض: تصميم ومراجعة",
+    "حسابات الأحمال وجداول اللوحات",
+    "تصميم الإنارة باستخدام DIALux",
+    "التيار الخفيف: إنذار حريق وكاميرات وشبكات وتحكم في الدخول",
+    "اللوحات التنفيذية واعتمادات المقاولين والخامات",
+    "حصر الكميات ومراجعة المقايسات",
+    "التنسيق مع التكييف والصحي والمعماري",
+    "الإشراف على التنفيذ طبقًا للمواصفات والكود المصري و IEC"
    ]
   }
  ],
@@ -297,10 +383,11 @@ window.DEFAULT_DATA = {
   "رخصة قيادة",
   "مستعد للعمل في أي مكان"
  ],
- "logo": ""
+ "logo": "",
+ "whatsapp": "+201096585208"
 };
-// Photos already stored in this repository: Firebase photo id -> file.
-window.LOCAL_PHOTOS = {"85eKeZ6SSVPy7R7ulSkh": "profile.webp"};
+// Photos that ship with the site instead of being fetched: saved photo id -> file.
+window.LOCAL_PHOTOS = { "85eKeZ6SSVPy7R7ulSkh": "profile.webp" };
 window.PHOTO_CAPTIONS = {
  "images/forensic/01-grand-stair.webp": {
   "en": "Main lobby and grand stair",
@@ -359,15 +446,23 @@ window.PHOTO_CAPTIONS = {
   "ar": "ممر إداري"
  }
 };
+// Spelling fixes for text saved earlier. The admin panel shows the fixed text, so the next Save stores it.
+function tidy(o) {
+  if (typeof o === 'string') return o.replace(/\bDialux\b/g, 'DIALux').replace('works impelmentaion like HVAC,Fire fighting and Plumbing', 'works such as HVAC, fire fighting and plumbing').replace('Forensic Headquarter,', 'Forensic Headquarters,').replace('مباني سكنية', 'مبانٍ سكنية');
+  if (Array.isArray(o)) return o.map(tidy);
+  if (o && typeof o === 'object') { var r = {}; Object.keys(o).forEach(function (k) { r[k] = tidy(o[k]) }); return r }
+  return o;
+}
+window.DEFAULT_DATA = tidy(window.DEFAULT_DATA);
 // Saved content wins; fields the saved copy does not have yet come from DEFAULT_DATA.
 window.mergeData = function (saved) {
   var base = JSON.parse(JSON.stringify(window.DEFAULT_DATA)), byId = {};
   base.projects.forEach(function (p) { byId[p.id] = p });
-  var d = Object.assign({}, base, saved || {});
+  var d = Object.assign({}, base, tidy(saved || {}));
   (d.projects || []).forEach(function (p) {
     var q = byId[p.id]; if (!q) return;
     ['title_ar', 'desc_ar', 'tags_ar'].forEach(function (k) { if (!p[k] || !p[k].length) p[k] = q[k] });
-    ['role', 'role_ar', 'gallery'].forEach(function (k) { if (p[k] === undefined && q[k] !== undefined) p[k] = q[k] });
+    ['role', 'role_ar', 'scope', 'scope_ar', 'gallery'].forEach(function (k) { if (p[k] === undefined && q[k] !== undefined) p[k] = q[k] });
   });
   return d;
 };
