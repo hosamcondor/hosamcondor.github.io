@@ -1,0 +1,3 @@
+- `jspdf.umd.min.js`: jsPDF 4.2.1, MIT (jspdf-LICENSE.txt)
+- `bidi.min.js`: bidi-js, MIT (bidi-js-LICENSE.txt)
+- `fonts/Tajawal-*.ttf`: Tajawal, SIL Open Font License 1.1 (https://openfontlicense.org)

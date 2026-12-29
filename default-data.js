@@ -1,3 +1,4 @@
+// Built-in copy of the site content: shown instantly while the saved content loads.
 window.DEFAULT_DATA = {
  "name": "Hosam Maher",
  "title": "MEP Engineer · 10th of Ramadan, Egypt",
@@ -43,6 +44,7 @@ window.DEFAULT_DATA = {
    "role": "MEP Engineer",
    "org": "Massoud Consulting Group (MCG)",
    "period": "Nov 2021 – Present",
+   "desc": "",
    "points": [
     "Design and review of electrical power distribution systems (MV/LV)",
     "Load calculations and preparation of panel schedules",
@@ -54,6 +56,7 @@ window.DEFAULT_DATA = {
     "Quantity take-off and BOQ review",
     "Site supervision and compliance with project specifications",
     "Participation in technical meetings with consultants and contractors",
+    "Site supervision of mechanical works impelmentaion like HVAC,Fire fighting and Plumbing",
     "Compliance with Egyptian Code and IEC standards"
    ]
   },
@@ -61,6 +64,7 @@ window.DEFAULT_DATA = {
    "role": "Electrical Engineer",
    "org": "Housing and Building National Research Center (HBRC)",
    "period": "Jan 2020 – Nov 2021",
+   "desc": "",
    "points": [
     "Electrical design and supervision for administrative and residential buildings",
     "Review of contractor drawings and material submittals",
@@ -71,6 +75,7 @@ window.DEFAULT_DATA = {
    "role": "Maintenance Engineer",
    "org": "Esperanto Jeans (ZARA Agent)",
    "period": "Mar 2018 – Dec 2019",
+   "desc": "",
    "points": [
     "Preventive and corrective maintenance for industrial equipment",
     "Maintenance of motors, pumps, compressors, boilers, and HVAC systems"
@@ -82,7 +87,8 @@ window.DEFAULT_DATA = {
    "role": "Bachelor of Electrical Engineering",
    "org": "Zagazig University",
    "period": "2012 – 2017",
-   "desc": "Department: Electrical Power and Machines · Grade: Good · Graduation project: Airport Power Distribution (Excellent)"
+   "desc": "Department: Electrical Power and Machines · Grade: Good · Graduation project: Airport Power Distribution (Excellent)",
+   "points": []
   }
  ],
  "skills": [
@@ -95,15 +101,9 @@ window.DEFAULT_DATA = {
   "BOQ Preparation",
   "Site Supervision",
   "AutoCAD",
+  "Revit",
   "Dialux",
-  "ETAP",
-  "Microsoft Office",
-  "TIA Portal",
-  "XG5000",
-  "Schneider Control Expert",
-  "LabVIEW",
-  "Automation Studio",
-  "PLC: Siemens, LS, Delta, Schneider"
+  "ETAP"
  ],
  "certs": [
   "Power System Distribution Course",
@@ -117,7 +117,7 @@ window.DEFAULT_DATA = {
  ],
  "info": [
   "Driving license available",
-  "Flexible to work at any location"
+  "Married"
  ],
  "projects": [
   {
@@ -157,7 +157,7 @@ window.DEFAULT_DATA = {
    "title": "Forensic Headquarter, Badr City",
    "desc": "33,733 m². Administration building, autopsy building, chemical and medical labs, logistics building, mosque.",
    "tags": [
-    "Governmental",
+    "Healthcare",
     "Laboratory",
     "MCG"
    ],
@@ -168,6 +168,24 @@ window.DEFAULT_DATA = {
     "حكومي",
     "معامل",
     "MCG"
+   ],
+   "role": "MV switchgear (13 panels): submittal approval, delivery inspection and supervision of execution.",
+   "role_ar": "موزع الجهد المتوسط (13 خلية): الاعتماد والاستلام والإشراف على التنفيذ.",
+   "gallery": [
+    "images/forensic/01-grand-stair.webp",
+    "images/forensic/12-switchgear-installed.webp",
+    "images/forensic/13-switchgear-front.webp",
+    "images/forensic/14-battery-charger.webp",
+    "images/forensic/10-switchgear-delivery.webp",
+    "images/forensic/11-switchgear-before-install.webp",
+    "images/forensic/02-atrium.webp",
+    "images/forensic/03-atrium-stairs.webp",
+    "images/forensic/04-atrium-lighting.webp",
+    "images/forensic/05-ground-lobby.webp",
+    "images/forensic/06-wood-hall.webp",
+    "images/forensic/07-office.webp",
+    "images/forensic/08-corridor.webp",
+    "images/forensic/09-admin-corridor.webp"
    ]
   },
   {
@@ -189,7 +207,7 @@ window.DEFAULT_DATA = {
    ]
   }
  ],
- "photo": "",
+ "photo": "85eKeZ6SSVPy7R7ulSkh",
  "photoUrl": "profile.webp",
  "tagline": "MEP electrical engineer delivering power, light current and lighting design for hospitals, laboratories and governmental buildings.",
  "name_ar": "حسام ماهر",
@@ -278,5 +296,78 @@ window.DEFAULT_DATA = {
  "info_ar": [
   "رخصة قيادة",
   "مستعد للعمل في أي مكان"
- ]
+ ],
+ "logo": ""
+};
+// Photos already stored in this repository: Firebase photo id -> file.
+window.LOCAL_PHOTOS = {"85eKeZ6SSVPy7R7ulSkh": "profile.webp"};
+window.PHOTO_CAPTIONS = {
+ "images/forensic/01-grand-stair.webp": {
+  "en": "Main lobby and grand stair",
+  "ar": "البهو والسلم الرئيسي"
+ },
+ "images/forensic/12-switchgear-installed.webp": {
+  "en": "MV switchgear after installation",
+  "ar": "موزع الجهد المتوسط بعد التركيب"
+ },
+ "images/forensic/13-switchgear-front.webp": {
+  "en": "MV switchgear line-up, 13 panels",
+  "ar": "موزع الجهد المتوسط، 13 خلية"
+ },
+ "images/forensic/14-battery-charger.webp": {
+  "en": "Battery bank and charger",
+  "ar": "البطاريات والشاحن"
+ },
+ "images/forensic/10-switchgear-delivery.webp": {
+  "en": "Switchgear arriving on site",
+  "ar": "وصول الموزع للموقع"
+ },
+ "images/forensic/11-switchgear-before-install.webp": {
+  "en": "Switchgear in the room before installation",
+  "ar": "الموزع داخل الغرفة قبل التركيب"
+ },
+ "images/forensic/02-atrium.webp": {
+  "en": "Main lobby",
+  "ar": "البهو الرئيسي"
+ },
+ "images/forensic/03-atrium-stairs.webp": {
+  "en": "Lobby from the upper level",
+  "ar": "البهو من الدور العلوي"
+ },
+ "images/forensic/04-atrium-lighting.webp": {
+  "en": "Lobby lighting",
+  "ar": "إنارة البهو"
+ },
+ "images/forensic/05-ground-lobby.webp": {
+  "en": "Ground floor lobby",
+  "ar": "بهو الدور الأرضي"
+ },
+ "images/forensic/06-wood-hall.webp": {
+  "en": "Hall lighting",
+  "ar": "إنارة القاعة"
+ },
+ "images/forensic/07-office.webp": {
+  "en": "Office space",
+  "ar": "فراغ مكتبي"
+ },
+ "images/forensic/08-corridor.webp": {
+  "en": "Corridor",
+  "ar": "ممر"
+ },
+ "images/forensic/09-admin-corridor.webp": {
+  "en": "Administrative corridor",
+  "ar": "ممر إداري"
+ }
+};
+// Saved content wins; fields the saved copy does not have yet come from DEFAULT_DATA.
+window.mergeData = function (saved) {
+  var base = JSON.parse(JSON.stringify(window.DEFAULT_DATA)), byId = {};
+  base.projects.forEach(function (p) { byId[p.id] = p });
+  var d = Object.assign({}, base, saved || {});
+  (d.projects || []).forEach(function (p) {
+    var q = byId[p.id]; if (!q) return;
+    ['title_ar', 'desc_ar', 'tags_ar'].forEach(function (k) { if (!p[k] || !p[k].length) p[k] = q[k] });
+    ['role', 'role_ar', 'gallery'].forEach(function (k) { if (p[k] === undefined && q[k] !== undefined) p[k] = q[k] });
+  });
+  return d;
 };
