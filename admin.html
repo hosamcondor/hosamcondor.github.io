@@ -29,7 +29,7 @@ label.f{font-weight:600;font-size:.88rem;color:var(--m);display:flex;flex-direct
 <div id="ed" hidden>
 <div class="bar"><b>Site admin</b><span id="st"></span><span id="who"></span><a class="btn sm ghost" href="./" target="_blank">View site</a><button class="btn sm ghost" id="out">Sign out</button><button class="btn sm" id="save">Save &amp; publish</button></div>
 <main id="body"></main></div>
-<script src="default-data.js"></script>
+<script src="default-data.js?v=2"></script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
@@ -66,7 +66,7 @@ async function loadPhotos(){
 }
 async function load(){
   const s=await getDoc(doc(db,'site','main'));
-  DATA=Object.assign(JSON.parse(JSON.stringify(window.DEFAULT_DATA)),s.exists()&&s.data().json?JSON.parse(s.data().json):{});(function(D){var m={};(window.DEFAULT_DATA.projects||[]).forEach(function(p){m[p.id]=p});(D.projects||[]).forEach(function(p){var q=m[p.id];if(q)['title_ar','desc_ar','tags_ar'].forEach(function(k){if(!p[k]||!p[k].length)p[k]=q[k]})})})(DATA);
+  DATA=window.mergeData(s.exists()&&s.data().json?JSON.parse(s.data().json):null);
   await loadPhotos();
 }
 function shrink(file,max=1200,type='image/jpeg'){return new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(file);
@@ -79,7 +79,7 @@ function shrink(file,max=1200,type='image/jpeg'){return new Promise((res,rej)=>{
 async function upload(file,logo){const d=logo===true?await shrink(file,400,'image/png'):logo==='photo'?await shrink(file,1000,'image/webp'):await shrink(file);const r=await addDoc(collection(db,'photos'),{data:d});PH[r.id]=d;return r.id}
 function collect(){
   FIELDS.forEach((f,i)=>{const el=$('f'+i);if(!el)return;const v=fromText(el.value,f[2]);if(f[0]==='name'&&!v)return;DATA[f[0]]=v});
-  DATA.projects.forEach((p,i)=>{const t=$('pt'+i);if(!t)return;p.title=t.value.trim()||'Untitled';p.desc=$('pd'+i).value.trim();p.tags=$('pg'+i).value.split(/[,،]/).map(x=>x.trim()).filter(Boolean);p.title_ar=$('pta'+i).value.trim();p.desc_ar=$('pda'+i).value.trim();p.tags_ar=$('pga'+i).value.split(/[,،]/).map(x=>x.trim()).filter(Boolean)});
+  DATA.projects.forEach((p,i)=>{const t=$('pt'+i);if(!t)return;p.title=t.value.trim()||'Untitled';p.desc=$('pd'+i).value.trim();p.tags=$('pg'+i).value.split(/[,،]/).map(x=>x.trim()).filter(Boolean);p.title_ar=$('pta'+i).value.trim();p.desc_ar=$('pda'+i).value.trim();p.tags_ar=$('pga'+i).value.split(/[,،]/).map(x=>x.trim()).filter(Boolean);p.role=$('pr'+i).value.trim();p.role_ar=$('pra'+i).value.trim()});
 }
 function draw(){
   const d=DATA;
@@ -87,7 +87,7 @@ function draw(){
   `<section><h2>Logo</h2><div class="ph"><div class="lgbox">${okId(d.logo)&&PH[d.logo]?`<img src="${PH[d.logo]}">`:'<span>No logo (initials shown)</span>'}</div><label class="btn">Choose logo<input type="file" id="logo" accept="image/*" hidden></label>${okId(d.logo)?'<button class="btn danger" id="rmlogo">Remove logo</button>':''}</div></section>`
   +`<section><h2>Profile photo</h2><div class="ph">${okId(d.photo)&&PH[d.photo]?`<img src="${PH[d.photo]}">`:'<div class="noimg">No photo</div>'}<label class="btn">Choose photo<input type="file" id="photo" accept="image/*" hidden></label></div></section>`
   +`<section><h2>Content</h2>${FIELDS.map((f,i)=>`<label class="f">${esc(f[1])}${f[2]==='line'?`<input id="f${i}" value="${esc(toText(d[f[0]],f[2]))}">`:`<textarea id="f${i}" rows="${f[2]==='blocks'?10:f[2]==='text'?5:4}">${esc(toText(d[f[0]],f[2]))}</textarea>`}</label>`).join('')}</section>`
-  +`<section><h2>Projects</h2><div><button class="btn" id="addp">＋ Add project</button></div>${d.projects.map((p,i)=>`<div class="proj"><input id="pt${i}" value="${esc(p.title)}" placeholder="Project name"><textarea id="pd${i}" rows="3" placeholder="Description">${esc(p.desc)}</textarea><input id="pg${i}" value="${esc((p.tags||[]).join(', '))}" placeholder="Tags, comma separated"><input id="pta${i}" dir="rtl" value="${esc(p.title_ar||'')}" placeholder="اسم المشروع بالعربي"><textarea id="pda${i}" dir="rtl" rows="3" placeholder="وصف المشروع بالعربي">${esc(p.desc_ar||'')}</textarea><input id="pga${i}" dir="rtl" value="${esc((p.tags_ar||[]).join('، '))}" placeholder="التصنيفات بالعربي، مفصولة بفاصلة"><div class="th">${(p.images||[]).map((id,j)=>PH[id]?`<span><img src="${PH[id]}"><button data-rm="${i}:${j}">×</button></span>`:'').join('')}</div><div class="rw"><label class="btn sm">＋ Photos<input type="file" multiple accept="image/*" hidden data-add="${i}"></label><button class="btn sm danger" data-del="${i}">Delete project</button></div></div>`).join('')}</section>`;
+  +`<section><h2>Projects</h2><div><button class="btn" id="addp">＋ Add project</button></div>${d.projects.map((p,i)=>`<div class="proj"><input id="pt${i}" value="${esc(p.title)}" placeholder="Project name"><textarea id="pd${i}" rows="3" placeholder="Description">${esc(p.desc)}</textarea><input id="pg${i}" value="${esc((p.tags||[]).join(', '))}" placeholder="Tags, comma separated"><input id="pta${i}" dir="rtl" value="${esc(p.title_ar||'')}" placeholder="اسم المشروع بالعربي"><textarea id="pda${i}" dir="rtl" rows="3" placeholder="وصف المشروع بالعربي">${esc(p.desc_ar||'')}</textarea><input id="pga${i}" dir="rtl" value="${esc((p.tags_ar||[]).join('، '))}" placeholder="التصنيفات بالعربي، مفصولة بفاصلة"><input id="pr${i}" value="${esc(p.role||'')}" placeholder="My role in this project (English)"><input id="pra${i}" dir="rtl" value="${esc(p.role_ar||'')}" placeholder="دوري في المشروع بالعربي"><div class="th">${(p.images||[]).map((id,j)=>PH[id]?`<span><img src="${PH[id]}"><button data-rm="${i}:${j}">×</button></span>`:'').join('')}${(p.gallery||[]).map((x,j)=>`<span><img src="${esc(x)}"><button data-rg="${i}:${j}">×</button></span>`).join('')}</div><div class="rw"><label class="btn sm">＋ Photos<input type="file" multiple accept="image/*" hidden data-add="${i}"></label><button class="btn sm danger" data-del="${i}">Delete project</button></div></div>`).join('')}</section>`;
   $('photo').onchange=async e=>{const f=e.target.files[0];if(!f)return;collect();status('Uploading photo…');
     try{const id=await upload(f,'photo');if(okId(DATA.photo))trash.push(DATA.photo);DATA.photo=id;status('Photo added. Press Save to publish.')}catch(x){status('Upload failed')}draw()};
   $('logo').onchange=async e=>{const f=e.target.files[0];if(!f)return;collect();status('Uploading logo…');try{const id=await upload(f,true);if(okId(DATA.logo))trash.push(DATA.logo);DATA.logo=id;status('Logo added. Press Save to publish.')}catch(x){status('Upload failed')}draw()};
@@ -96,6 +96,7 @@ function draw(){
   document.querySelectorAll('[data-add]').forEach(inp=>inp.onchange=async()=>{collect();const p=DATA.projects[+inp.dataset.add];status('Uploading…');
     try{for(const f of inp.files)p.images=(p.images||[]).concat(await upload(f));status('Photos added. Press Save to publish.')}catch(x){status('Upload failed')}draw()});
   document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{collect();const [i,j]=b.dataset.rm.split(':').map(Number);trash.push(DATA.projects[i].images[j]);DATA.projects[i].images.splice(j,1);draw()});
+  document.querySelectorAll('[data-rg]').forEach(b=>b.onclick=()=>{collect();const [i,j]=b.dataset.rg.split(':').map(Number);DATA.projects[i].gallery.splice(j,1);draw()});
   document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(!confirm('Delete this project?'))return;collect();const p=DATA.projects.splice(+b.dataset.del,1)[0];(p.images||[]).forEach(id=>trash.push(id));draw()});
 }
 if(auth){
