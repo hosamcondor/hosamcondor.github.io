@@ -134,14 +134,14 @@ window.DEFAULT_DATA = {
    ],
    "id": "p1",
    "title": "New Heliopolis Hospital (El Shams Hospital)",
-   "desc": "400 beds, 42,000 m². 6-floor main building, chillers and cooling towers building, substation, 800 m³ underground tank, residential buildings, landscape and fencing.",
+   "desc": "492 beds, 42,000 m². 6-floor main building, chillers and cooling towers building, substation, 800 m³ underground tank, residential buildings, landscape and fencing.",
    "tags": [
     "Healthcare",
     "MCG"
    ],
    "images": [],
    "title_ar": "مستشفى مصر الجديدة (مستشفى الشمس)",
-   "desc_ar": "400 سرير، 42,000 م². مبنى رئيسي 6 أدوار، مبنى الشيلرات وأبراج التبريد، محطة محولات، خزان أرضي 800 م³، مباني سكنية، لاندسكيب وأسوار.",
+   "desc_ar": "492 سرير، 42,000 م². مبنى رئيسي 6 أدوار، مبنى الشيلرات وأبراج التبريد، محطة محولات، خزان أرضي 800 م³، مباني سكنية، لاندسكيب وأسوار.",
    "tags_ar": [
     "صحي",
     "MCG"
@@ -464,18 +464,22 @@ function tidy(o) {
   if (o && typeof o === 'object') { var r = {}; Object.keys(o).forEach(function (k) { r[k] = tidy(o[k]) }); return r }
   return o;
 }
-// Content saved before rev 1 lacks this Arabic duty. The admin panel saves rev, so later edits to it are kept.
-function addDuty(d) {
+// Updates content saved before these changes. The admin panel saves rev, so later edits to it are kept.
+function upgrade(d) {
   var duty = 'الإشراف على تنفيذ الأعمال الميكانيكية مثل التكييف ومكافحة الحريق والصحي', job = (d.experience_ar || [])[0];
-  if (!d.rev && job && job.points && job.points.indexOf(duty) < 0) job.points.splice(Math.max(0, job.points.length - 1), 0, duty);
-  d.rev = 1; return d;
+  if (!(d.rev >= 1) && job && job.points && job.points.indexOf(duty) < 0) job.points.splice(Math.max(0, job.points.length - 1), 0, duty);
+  if (!(d.rev >= 2)) (d.projects || []).forEach(function (p) {
+    if (p.id !== 'p1') return;
+    p.desc = String(p.desc || '').replace(/^400 beds/, '492 beds'); p.desc_ar = String(p.desc_ar || '').replace(/^400 سرير/, '492 سرير');
+  });
+  d.rev = 2; return d;
 }
-window.DEFAULT_DATA = addDuty(tidy(window.DEFAULT_DATA));
+window.DEFAULT_DATA = upgrade(tidy(window.DEFAULT_DATA));
 // Saved content wins; fields the saved copy does not have yet come from DEFAULT_DATA.
 window.mergeData = function (saved) {
   var base = JSON.parse(JSON.stringify(window.DEFAULT_DATA)), byId = {};
   base.projects.forEach(function (p) { byId[p.id] = p });
-  var d = Object.assign({}, base, saved ? addDuty(tidy(saved)) : {});
+  var d = Object.assign({}, base, saved ? upgrade(tidy(saved)) : {});
   (d.projects || []).forEach(function (p) {
     var q = byId[p.id]; if (!q) return;
     ['title_ar', 'desc_ar', 'tags_ar'].forEach(function (k) { if (!p[k] || !p[k].length) p[k] = q[k] });
