@@ -265,6 +265,21 @@ window.DEFAULT_DATA = {
    ]
   },
   {
+   "gallery": [
+    "images/labs/01.webp",
+    "images/labs/02.webp",
+    "images/labs/03.webp",
+    "images/labs/04.webp",
+    "images/labs/05.webp",
+    "images/labs/06.webp",
+    "images/labs/07.webp",
+    "images/labs/08.webp",
+    "images/labs/09.webp",
+    "images/labs/10.webp",
+    "images/labs/11.webp",
+    "images/labs/12.webp",
+    "images/labs/13.webp"
+   ],
    "id": "p4",
    "title": "Central Laboratories Project, Badr City",
    "desc": "20,000 m². Main building (G+3), administrative building (G+3), storage building (G+1), chillers and substation buildings, underground tank.",
