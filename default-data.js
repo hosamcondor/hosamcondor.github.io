@@ -122,13 +122,15 @@ window.DEFAULT_DATA = {
  "projects": [
   {
    "gallery": [
-    "images/heliopolis/01-main-facade.webp",
-    "images/heliopolis/02-full.webp",
-    "images/heliopolis/03-full.webp",
-    "images/heliopolis/part-16.webp",
-    "images/heliopolis/part-18.webp",
-    "images/heliopolis/part-21.webp",
-    "images/heliopolis/part-25.webp"
+    "images/heliopolis/site-1.webp",
+    "images/heliopolis/site-2.webp",
+    "images/heliopolis/site-3.webp",
+    "images/heliopolis/site-4.webp",
+    "images/heliopolis/site-5.webp",
+    "images/heliopolis/site-6.webp",
+    "images/heliopolis/site-7.webp",
+    "images/heliopolis/site-8.webp",
+    "images/heliopolis/site-9.webp"
    ],
    "id": "p1",
    "title": "New Heliopolis Hospital (El Shams Hospital)",
