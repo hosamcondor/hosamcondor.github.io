@@ -16,7 +16,7 @@ srcs:['Public LV network, 3% / 5%','Own transformer, 6% / 8%'],cu:'Copper',al:'A
 r:{i:'Design current',cb:'Next standard breaker',kva:'Apparent load',vd:'Voltage drop',tr:'Transformer at 80% loading',n:'Luminaires needed',e:'Average level achieved',d:'Lumens to install'},
 iz:'Cable capacity at 40 °C',best:'Smallest size for power loads',nob:'None: add parallel runs',pass:'Cable passes: capacity, breaker and voltage drop are in order',part:'Suitable for power loads only: the voltage drop is too high for lighting',f3:'Voltage drop is too high: use a larger cable or more runs',f1:'Cable is overloaded: it carries less than the design current',f2:'Breaker does not protect this cable: its rating is above the cable capacity',vdok:'Within A% for lighting and B% for other loads',vdmid:'Above A% for lighting, within B% for other loads',vdbad:'Above the B% limit',bad:'Enter a value above zero in every field. Factors go up to 1, and parallel runs must be a whole number.',alb:'Choose 16 mm² or larger for aluminium.',
 note1:'Capacity: XLPE multicore on perforated tray, 40 °C, touching runs (IEC 60364-5-52). The voltage limit covers the whole route from the origin to the load, so add the drop of upstream cables. Short circuit and earth fault are not checked.',note2:'General lighting levels from EN 12464-1 (confirm against the edition your project uses); examination and treatment tasks need more. Uniformity and glare need a full DIALux study.',pre:'Preliminary figures only, not a design.',
-exp:'Experience',edu:'Education',certs:'Certifications',langs:'Languages',info:'Good to know',tech:'Technical skills',all:'Show all duties',role_:'My role',scope:'Scope and deliverables',grp:['Engineering','Software','Automation'],
+exp:'Experience',edu:'Education',certs:'Certifications',langs:'Languages',info:'Good to know',tech:'Technical skills',role_:'My role',scope:'Scope and deliverables',grp:['Engineering','Software','Automation'],
 lets:'Tell me about your project',letsk:'Write a few lines and send them by WhatsApp or email. The message opens ready in your app.',
 n:'Your name',ty:'What do you need?',types:['Electrical design','Light current systems','Lighting design','Shop drawings or BOQ','Site supervision','A job opportunity','Something else'],msg:'Details',mph:'Building type, area, location and timing',wa:'Send on WhatsApp',em:'Send by email',need:'Write a few details first.',vcf:'Save my contact',copy:'Copy email',copied:'Email copied',hi:'Hello Hosam,',call:'Call',nm:'Name',sb:'Subject',cvWait:'Preparing the CV…',summary:'Professional summary',cvErr:'The CV could not be created. Check your connection and try again.'},
 ar:{nav:[['#systems','الخدمات'],['#projects','المشاريع'],['#tools','الحاسبات'],['#experience','الخبرة'],['#skills','المهارات']],contact:'تواصل',sw:'English',swl:'en',swh:'index.html',home:'ar.html',menu:'القائمة',theme:'تبديل الوضع الفاتح والداكن',skip:'انتقل إلى المحتوى',
@@ -33,7 +33,7 @@ srcs:['شبكة عامة، 3% و5%','محول خاص بالمبنى، 6% و8%'],
 r:{i:'تيار التصميم',cb:'القاطع القياسي التالي',kva:'الحمل الظاهري',vd:'هبوط الجهد',tr:'المحول عند تحميل 80%',n:'عدد الكشافات',e:'متوسط الإضاءة الناتج',d:'إجمالي اللومن المطلوب'},
 iz:'سعة الكابل عند 40°م',best:'أصغر مقطع لأحمال القوى',nob:'لا يوجد: زد عدد الكابلات',pass:'الكابل مناسب: السعة والقاطع وهبوط الجهد في الحدود',part:'مناسب لأحمال القوى فقط: هبوط الجهد مرتفع للإنارة',f3:'هبوط الجهد مرتفع: استخدم مقطعًا أكبر أو كابلات أكثر',f1:'الكابل محمل فوق طاقته: سعته أقل من تيار التصميم',f2:'القاطع لا يحمي هذا الكابل: تياره أعلى من سعة الكابل',vdok:'في حدود A% للإنارة وB% لباقي الأحمال',vdmid:'أعلى من A% للإنارة وفي حدود B% لباقي الأحمال',vdbad:'أعلى من الحد الأقصى B%',bad:'أدخل قيمة أكبر من صفر في كل خانة. المعاملات بحد أقصى 1، وعدد الكابلات رقم صحيح.',alb:'اختر 16 مم² أو أكبر للألومنيوم.',
 note1:'السعة: كابل XLPE متعدد الأقطاب على حامل مثقب عند 40°م والكابلات متلاصقة (IEC 60364-5-52). حد هبوط الجهد يشمل المسار كله من نقطة التغذية حتى الحمل، فأضف هبوط الكابلات السابقة. لا تشمل الحسبة تيار القصر ولا العطل الأرضي.',note2:'مستويات الإضاءة العامة من EN 12464-1 (راجع الإصدار المعتمد في مشروعك)، ومهام الكشف والعلاج تحتاج أكثر. الانتظام والوهج يحتاجان دراسة DIALux كاملة.',pre:'أرقام مبدئية فقط وليست تصميمًا.',
-exp:'الخبرة العملية',edu:'التعليم',certs:'الشهادات',langs:'اللغات',info:'معلومات إضافية',tech:'المهارات الفنية',all:'عرض كل المهام',role_:'دوري في المشروع',scope:'نطاق العمل والمخرجات',grp:['هندسية','برامج','تحكم آلي'],
+exp:'الخبرة العملية',edu:'التعليم',certs:'الشهادات',langs:'اللغات',info:'معلومات إضافية',tech:'المهارات الفنية',role_:'دوري في المشروع',scope:'نطاق العمل والمخرجات',grp:['هندسية','برامج','تحكم آلي'],
 lets:'حدثني عن مشروعك',letsk:'اكتب سطورًا قليلة وأرسلها على واتساب أو بالبريد. ستفتح الرسالة جاهزة في التطبيق.',
 n:'الاسم',ty:'ماذا تحتاج؟',types:['تصميم كهرباء','أنظمة تيار خفيف','تصميم إنارة','لوحات تنفيذية أو مقايسات','إشراف على التنفيذ','فرصة عمل','شيء آخر'],msg:'التفاصيل',mph:'نوع المبنى والمساحة والموقع والمدة',wa:'أرسل على واتساب',em:'أرسل بالبريد',need:'اكتب بعض التفاصيل أولًا.',vcf:'احفظ جهة الاتصال',copy:'نسخ البريد',copied:'تم نسخ البريد',hi:'مرحبًا مهندس حسام،',call:'اتصال',nm:'الاسم',sb:'الموضوع',cvWait:'جارٍ تجهيز السيرة الذاتية…',summary:'نبذة مهنية',cvErr:'تعذّر تجهيز السيرة الذاتية. راجع الاتصال وحاول مرة أخرى.'}
 };
@@ -157,7 +157,9 @@ function keyf(p){var d=p.desc||'',b=/(\d[\d,]*)\s*beds/i.exec(d),a=/(\d[\d,]*)\s
   return '<div class="kf">'+r.map(function(x){return '<span><b>'+esc(x[0])+'</b> '+x[1]+'</span>'}).join('')+'</div>'}
 function pcard(p,i){var im=imgs(p);
   return '<article class="pc"><div class="pv">'+(im.length?'<img src="'+im[0]+'" alt="'+esc(capt(im[0])||PA(p,'title'))+'" loading="lazy">'+(im.length>1?'<span class="cnt">'+im.length+' '+(L==='ar'&&im.length>10?'صورة':u('photos'))+'</span>':''):iso(p))+'</div><div class="pb"><h3><button type="button" data-p="'+i+'">'+esc(PA(p,'title'))+'</button></h3>'+keyf(p)+(PA(p,'role')?'<p class="rl"><b>'+u('role_')+':</b> '+esc(PA(p,'role'))+'</p>':'')+'<p>'+esc(PA(p,'desc'))+'</p><span class="more" aria-hidden="true">'+u('open')+'</span></div></article>'}
-function tl(l){return l.map(function(x){return '<div class="job"><div class="jm"><span class="per">'+esc(x.period)+'</span></div><div><h3>'+esc(x.role)+'</h3><p class="org">'+esc(x.org)+'</p>'+(x.desc?'<p class="ds">'+esc(x.desc)+'</p>':'')+(x.points&&x.points.length?'<ul class="pts'+(x.points.length>5?' two':'')+'">'+x.points.map(function(p){return '<li>'+esc(p)+'</li>'}).join('')+'</ul>'+(x.points.length>5?'<button type="button" class="mr" data-more>'+u('all')+'</button>':''):'')+'</div></div>'}).join('')}
+function acc(tag,label,id){return '<'+tag+'><button type="button" data-acc aria-expanded="false" aria-controls="'+id+'">'+label+'</button></'+tag+'>'}
+function tl(l){return l.map(function(x,i){var id='job'+i,more=x.desc||x.points&&x.points.length,h=esc(x.role);
+  return '<div class="job'+(more?' acc':'')+'"><div class="jm"><span class="per">'+esc(x.period)+'</span></div><div>'+(more?acc('h3',h,id):'<h3>'+h+'</h3>')+'<p class="org">'+esc(x.org)+'</p>'+(more?'<div class="ab" id="'+id+'">'+(x.desc?'<p class="ds">'+esc(x.desc)+'</p>':'')+(x.points&&x.points.length?'<ul class="pts'+(x.points.length>5?' two':'')+'">'+x.points.map(function(p){return '<li>'+esc(p)+'</li>'}).join('')+'</ul>':'')+'</div>':'')+'</div></div>'}).join('')}
 function groups(){var g=[[],[],[]];(A('skills')||[]).forEach(function(s){g[/PLC|TIA|XG5000|Control Expert|Automation|HMI|LabVIEW|تحكم/i.test(s)?2:/AutoCAD|Dialux|ETAP|Office|Revit|Excel|Navisworks/i.test(s)?1:0].push(s)});
   return g.map(function(l,i){return l.length?'<h3 class="sm">'+u('grp')[i]+'</h3>'+chips(l):''}).join('')}
 function fld(k,v,un,o){return '<label class="fd" for="c-'+k+'"><span>'+u('f')[k]+'</span><span class="iw"><input id="c-'+k+'" type="number" inputmode="decimal" min="0" step="'+(o||'any')+'" value="'+v+'">'+(un?'<i>'+un+'</i>':'')+'</span></label>'}
@@ -177,7 +179,7 @@ function page(){
   +'<section id="tools" class="tint"><div class="w"><h2>'+t.tools+'</h2><p class="k">'+t.toolsk+'</p><div class="tg"><form class="calc" id="c1" novalidate><h3><button type="button" data-fold aria-expanded="false">'+t.t1+'</button></h3><div class="cb0"><div class="fg">'+fld('kw',250,'kW')+fld('df',.8,'')+fld('pf',.85,'')+sel('v',[[400,t.p3],[380,t.p3],[230,t.p1],[220,t.p1]].map(function(x){return [x[0],L==='ar'?x[0]+' ف، '+x[1]:x[0]+' V, '+x[1]]}),'380')+fld('len',80,'m')+sel('s',[1.5,2.5,4,6,10,16,25,35,50,70,95,120,150,185,240,300].map(function(x){return [x,x+(L==='ar'?' مم²':' mm²')]}),240)+fld('run',1,'',1)+sel('mat',[['cu',t.cu],['al',t.al]],'cu')+sel('src',[[0,t.srcs[0]],[1,t.srcs[1]]],1)+'</div><output id="o1" aria-live="polite"></output><p class="nt">'+t.note1+' '+t.pre+'</p></div></form>'
   +'<form class="calc" id="c2" novalidate><h3><button type="button" data-fold aria-expanded="false">'+t.t2+'</button></h3><div class="cb0"><div class="fg">'+fld('L',12,'m')+fld('W',8,'m')+sel('lux',t.rooms.map(function(r,i){return [i,r]}),4)+fld('lm',3600,'lm').replace('"fd"','"fd fu"')+fld('uf',.6,'')+fld('mf',.8,'')+'</div><output id="o2" aria-live="polite"></output><p class="nt">'+t.note2+' '+t.pre+'</p></div></form></div></div></section>'
   +'<section id="experience"><div class="w"><h2>'+t.exp+'</h2><p class="k wide">'+esc(A('bio'))+'</p>'+tl(A('experience')||[])+'</div></section>'
-  +'<section id="skills" class="tint"><div class="w sk"><div><h2>'+t.tech+'</h2>'+groups()+'</div><div><h2>'+t.edu+'</h2>'+(A('education')||[]).map(function(x){return '<div class="ed"><h3>'+esc(x.role)+'</h3><p>'+esc(x.org)+' <span class="per">'+esc(x.period)+'</span></p><p>'+esc(x.desc)+'</p></div>'}).join('')+'<h3 class="sm">'+t.certs+'</h3>'+chips(A('certs'))+'<h3 class="sm">'+t.langs+'</h3>'+chips(A('languages'))+'<h3 class="sm">'+t.info+'</h3>'+chips(A('info'))+'</div></div></section>'
+  +'<section id="skills" class="tint"><div class="w sk"><div class="acc">'+acc('h2',t.tech,'sk1')+'<div class="ab" id="sk1">'+groups()+'</div></div><div class="acc">'+acc('h2',t.edu,'sk2')+'<div class="ab" id="sk2">'+(A('education')||[]).map(function(x){return '<div class="ed"><h3>'+esc(x.role)+'</h3><p>'+esc(x.org)+' <span class="per">'+esc(x.period)+'</span></p><p>'+esc(x.desc)+'</p></div>'}).join('')+'<h3 class="sm">'+t.certs+'</h3>'+chips(A('certs'))+'<h3 class="sm">'+t.langs+'</h3>'+chips(A('languages'))+'<h3 class="sm">'+t.info+'</h3>'+chips(A('info'))+'</div></div></div></section>'
   +'<section id="contact" class="ct"><div class="w cg"><div><h2>'+t.lets+'</h2><p class="k">'+t.letsk+'</p><ul class="cl">'+(D.links||[]).map(function(l){return '<li><a href="'+url(l.url)+'"'+(/^http/.test(l.url)?' target="_blank" rel="noopener"':'')+'><bdi dir="ltr">'+esc(l.label)+'</bdi></a></li>'}).join('')+'</ul><div class="act"><button type="button" class="btn dk" data-vcf>'+t.vcf+'</button>'+(email()?'<button type="button" class="btn ln" data-copy>'+t.copy+'</button>':'')+'</div></div>'
   +'<form id="cf" novalidate><label for="m-n">'+t.n+'</label><input id="m-n" autocomplete="name"><label for="m-t">'+t.ty+'</label><select id="m-t">'+t.types.map(function(x){return '<option>'+x+'</option>'}).join('')+'</select><label for="m-m">'+t.msg+'</label><textarea id="m-m" rows="4" placeholder="'+t.mph+'"></textarea><p class="er" id="m-e" role="alert"></p><div class="act">'+(w?'<button type="submit" class="btn">'+t.wa+'</button>':'')+(email()?'<button type="button" class="btn ln" data-mail>'+t.em+'</button>':'')+'</div></form></div></section></main>'
   +'<footer><div class="w"><span>© '+new Date().getFullYear()+' '+nm+'</span><span>'+esc(A('title'))+'</span></div></footer>'
@@ -232,6 +234,8 @@ function showPhoto(j){var d=$('#dg'),im=imgs(D.projects[+d.dataset.i]);if(im.len
   var b=$('#big');b.src=im[j];b.alt=capt(im[j])||PA(D.projects[+d.dataset.i],'title');$('#cap').innerHTML=capLine(im,j);
   d.querySelectorAll('[data-t]').forEach(function(x){if(+x.dataset.t===j){x.setAttribute('aria-current','true');var t=x.parentNode,a=x.getBoundingClientRect(),c=t.getBoundingClientRect();t.scrollLeft+=a.left+a.width/2-c.left-c.width/2}else x.removeAttribute('aria-current')});
   new Image().src=im[(j+1)%im.length]}
+/* the skills link should land on skills, not on closed headings */
+function reveal(h){if(h==='#skills')document.querySelectorAll('#skills [data-acc]').forEach(function(b){b.setAttribute('aria-expanded',true)})}
 function go(h){location.href=h}
 document.addEventListener('click',function(e){
   var c=function(s){return e.target.closest(s)},b;
@@ -243,9 +247,9 @@ document.addEventListener('click',function(e){
   if(b=c('[data-sim]')){$('#dg').close();var p=D.projects[+b.dataset.sim];$('#m-m').value=(L==='ar'?'مشروع مشابه لـ ':'A project similar to ')+PA(p,'title')+'. ';setTimeout(function(){$('#m-m').focus({preventScroll:true})},700);return}
   if(b=c('[data-s]')){document.querySelectorAll('[data-s]').forEach(function(x){x.setAttribute('aria-selected',x===b);x.tabIndex=x===b?0:-1});$('#xp').setAttribute('aria-labelledby',b.id);$('.sx').dataset.l=b.dataset.s;return}
   if(c('#mb')){var o=document.body.classList.toggle('mo');$('#mb').setAttribute('aria-expanded',o);return}
-  if(c('#nav a')){document.body.classList.remove('mo');$('#mb').setAttribute('aria-expanded',false);return}
+  if(c('#nav a')){document.body.classList.remove('mo');$('#mb').setAttribute('aria-expanded',false);reveal(c('#nav a').hash);return}
   if(b=c('[data-fold]')){b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true');return}
-  if(b=c('[data-more]')){b.previousElementSibling.classList.add('all');b.remove();return}
+  if(b=c('.job.acc h3,.job.acc .jm,.job.acc .org,[data-acc]')){b=b.closest('.acc').querySelector('[data-acc]');b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true');return}
   if(c('#th')){var h=document.documentElement,dk=h.dataset.theme?h.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;h.dataset.theme=dk?'light':'dark';try{localStorage.setItem('hm-theme',h.dataset.theme)}catch(x){}return}
   if(c('[data-cv]'))return cv();
   if(c('[data-vcf]'))return vcf();
@@ -268,7 +272,7 @@ function save(b,n){var a=document.createElement('a');a.href=URL.createObjectURL(
 function vcf(){var li=link('https://www.linkedin'),n=D.name.split(' '),l=['BEGIN:VCARD','VERSION:3.0','N:'+n.slice(1).join(' ')+';'+n[0]+';;;','FN:'+D.name,'TITLE:MEP Engineer'].concat((D.links||[]).filter(function(x){return /^tel:/.test(x.url)}).map(function(x){return 'TEL;TYPE=CELL:'+x.url.slice(4)}),email()?['EMAIL:'+email()]:[],li?['URL:'+li.url]:[],['END:VCARD']);save(new Blob([l.join('\r\n')],{type:'text/vcard'}),'Hosam_Maher.vcf')}
 function cv(){
   if(G.makeCV)return makeCV();
-  var s=document.createElement('script');s.src='cv.js?v=1404bead';s.onload=makeCV;s.onerror=function(){s.remove();toast(u('cvErr'))};document.head.appendChild(s)}
+  var s=document.createElement('script');s.src='cv.js?v=361da4e1';s.onload=makeCV;s.onerror=function(){s.remove();toast(u('cvErr'))};document.head.appendChild(s)}
 function makeCV(){toast(u('cvWait'));G.makeCV({D:D,ar:L==='ar',A:A,PA:PA,t:T[L]}).catch(function(e){console.error(e);toast(u('cvErr'))})}
 /* called by load-site.js when the admin panel holds newer content */
 var wait=null;
@@ -277,9 +281,9 @@ function swap(d,p){
   app.querySelectorAll('input[id],select[id],textarea[id]').forEach(function(e){keep[e.id]=e.tagName==='SELECT'?e.selectedIndex:e.value});
   if(f&&/^m-/.test(f))try{sr=[$('#'+f).selectionStart,$('#'+f).selectionEnd]}catch(x){}
   app.querySelectorAll('main section[id]').forEach(function(e){var r=e.getBoundingClientRect().top;if(r<=80)near=[e.id,r]});
-  var fo=[].map.call(app.querySelectorAll('[data-fold]'),function(e){return e.getAttribute('aria-expanded')}),al=[].map.call(app.querySelectorAll('.pts.two'),function(e){return e.classList.contains('all')});
+  var fo=[].map.call(app.querySelectorAll('[data-fold],[data-acc]'),function(e){return e.getAttribute('aria-expanded')});
   sel=sel&&sel.id;D=d;PH=p||{};app.innerHTML=page();
-  app.querySelectorAll('[data-fold]').forEach(function(e,i){e.setAttribute('aria-expanded',fo[i])});app.querySelectorAll('.pts.two').forEach(function(e,i){if(al[i]){e.classList.add('all');if(e.nextElementSibling)e.nextElementSibling.remove()}});
+  app.querySelectorAll('[data-fold],[data-acc]').forEach(function(e,i){if(fo[i]!=null)e.setAttribute('aria-expanded',fo[i])});
   for(k in keep){var e=document.getElementById(k);if(e){if(e.tagName==='SELECT')e.selectedIndex=keep[k];else e.value=keep[k]}}
   document.title=A('name')+(L==='ar'?' | مهندس MEP (كهرباء)':' | MEP Engineer (Electrical)');
   if(sel&&$('#'+sel)){document.querySelectorAll('[data-s]').forEach(function(x){var q=x.id===sel;x.setAttribute('aria-selected',q);x.tabIndex=q?0:-1});$('.sx').dataset.l=$('#'+sel).dataset.s;$('#xp').setAttribute('aria-labelledby',sel)}
@@ -288,5 +292,5 @@ function swap(d,p){
   if(f&&document.getElementById(f)){var q=document.getElementById(f);q.focus({preventScroll:true});if(sr)try{q.setSelectionRange(sr[0],sr[1])}catch(x){}}
 }
 G.SITE.live=function(d,p){var dg=$('#dg');if(dg&&dg.open){wait=[d,p];dg.addEventListener('close',function(){if(wait){var w=wait;wait=null;swap(w[0],w[1])}},{once:true})}else swap(d,p)};
-ready();
+reveal(location.hash);ready();
 })(typeof window==='undefined'?globalThis:window);
