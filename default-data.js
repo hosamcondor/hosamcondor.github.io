@@ -125,10 +125,10 @@ window.DEFAULT_DATA = {
     "images/heliopolis/01-main-facade.webp",
     "images/heliopolis/02-curved-facade.webp",
     "images/heliopolis/03-site-overview.webp",
-    "images/heliopolis/04-stone-tower.webp",
-    "images/heliopolis/05-central-block.webp",
-    "images/heliopolis/06-cladding-frame.webp",
-    "images/heliopolis/07-arches-fountain.webp"
+    "images/heliopolis/part-16.webp",
+    "images/heliopolis/part-18.webp",
+    "images/heliopolis/part-21.webp",
+    "images/heliopolis/part-25.webp"
    ],
    "id": "p1",
    "title": "New Heliopolis Hospital (El Shams Hospital)",
