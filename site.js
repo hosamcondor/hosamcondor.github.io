@@ -290,7 +290,7 @@ function save(b,n){var a=document.createElement('a');a.href=URL.createObjectURL(
 function vcf(){var li=link('https://www.linkedin'),n=D.name.split(' '),l=['BEGIN:VCARD','VERSION:3.0','N:'+n.slice(1).join(' ')+';'+n[0]+';;;','FN:'+D.name,'TITLE:MEP Engineer'].concat((D.links||[]).filter(function(x){return /^tel:/.test(x.url)}).map(function(x){return 'TEL;TYPE=CELL:'+x.url.slice(4)}),email()?['EMAIL:'+email()]:[],li?['URL:'+li.url]:[],['END:VCARD']);save(new Blob([l.join('\r\n')],{type:'text/vcard'}),'Hosam_Maher.vcf')}
 function cv(){
   if(G.makeCV)return makeCV();
-  var s=document.createElement('script');s.src='cv.js?v=744ba5d4';s.onload=makeCV;s.onerror=function(){s.remove();toast(u('cvErr'))};document.head.appendChild(s)}
+  var s=document.createElement('script');s.src='cv.js?v=c89619ac';s.onload=makeCV;s.onerror=function(){s.remove();toast(u('cvErr'))};document.head.appendChild(s)}
 function makeCV(){toast(u('cvWait'));G.makeCV({D:D,ar:L==='ar',A:A,PA:PA,t:T[L]}).catch(function(e){console.error(e);toast(u('cvErr'))})}
 /* called by load-site.js when the admin panel holds newer content */
 var wait=null;
