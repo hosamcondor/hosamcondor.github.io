@@ -398,34 +398,6 @@ window.DEFAULT_DATA = {
 // Photos that ship with the site instead of being fetched: saved photo id -> file.
 window.LOCAL_PHOTOS = { "85eKeZ6SSVPy7R7ulSkh": "profile.webp" };
 window.PHOTO_CAPTIONS = {
- "images/heliopolis/01-main-facade.webp": {
-  "en": "Main facade under construction",
-  "ar": "الواجهة الرئيسية أثناء التنفيذ"
- },
- "images/heliopolis/02-curved-facade.webp": {
-  "en": "Curved facade",
-  "ar": "الواجهة المنحنية"
- },
- "images/heliopolis/03-site-overview.webp": {
-  "en": "Building overview from the site",
-  "ar": "المبنى من داخل الموقع"
- },
- "images/heliopolis/04-stone-tower.webp": {
-  "en": "Stone cladding on the tower",
-  "ar": "تكسية البرج بالحجر"
- },
- "images/heliopolis/05-central-block.webp": {
-  "en": "Central block",
-  "ar": "الجزء الأوسط من المبنى"
- },
- "images/heliopolis/06-cladding-frame.webp": {
-  "en": "Cladding frame over the arches",
-  "ar": "شاسيه التكسية أعلى العقود"
- },
- "images/heliopolis/07-arches-fountain.webp": {
-  "en": "Entrance arches",
-  "ar": "عقود المدخل"
- },
  "images/forensic/01-grand-stair.webp": {
   "en": "Main lobby and grand stair",
   "ar": "البهو والسلم الرئيسي"
