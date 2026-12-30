@@ -145,6 +145,15 @@ output .er{color:#ffb4ad}
 .vd{padding-top:12px;display:grid;grid-template-columns:1fr auto;gap:6px 14px}.vd .mt,.vd small{grid-column:1/-1}.vd small{font-size:14px;color:var(--onm)}
 .mt{height:9px;border-radius:5px;background:rgba(255,255,255,.16);overflow:hidden}.mt i{display:block;height:100%;background:#5fd0a8;transition:width .25s}.mid .mt i{background:var(--y)}.bad .mt i{background:#ff7a6e}
 .room{display:block;width:100%;max-height:230px;margin-top:16px;direction:ltr}.rm{fill:#061a2c;stroke:#7fb0d6;stroke-width:1.5}.gl{fill:#ffe9a8;opacity:.22}.lu{fill:#fff6d8}
+/* private projects */
+#projects+#freelance{padding-top:0}
+.fc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.fc button{border:1.5px solid var(--ib);background:none;border-radius:8px;padding:8px 16px;font-weight:600;font-size:15.5px;cursor:pointer}.fc [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.fl0{border-top:3px solid var(--y)}.fl0 li{border-bottom:1px solid var(--line)}
+.fr{display:flex;justify-content:space-between;align-items:center;gap:6px 24px;width:100%;padding:15px 0;text-align:start;background:none;border:0}button.fr{cursor:pointer}button.fr:hover b{color:var(--link)}
+.fm b{display:block;font-size:18px;line-height:1.4}.fm>span{color:var(--mut)}
+.fx{flex:none;display:flex;gap:18px;color:var(--mut);white-space:nowrap}.fp{color:var(--link);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.fa{border:0;background:none;color:var(--link);font-weight:700;padding:16px 0;text-decoration:underline;text-underline-offset:5px;cursor:pointer}
+@media(max-width:700px){.fr{flex-direction:column;align-items:flex-start;padding:13px 0}.fx{font-size:15px}}
 /* open and close */
 [data-acc]{all:unset;box-sizing:border-box;display:block;width:100%;position:relative;cursor:pointer;padding-inline-end:36px}
 [data-acc]::after{content:'';position:absolute;inset-inline-end:8px;top:calc(50% - 9px);width:10px;height:10px;border:solid var(--link);border-width:0 3px 3px 0;transform:rotate(45deg)}
