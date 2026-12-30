@@ -156,7 +156,7 @@ function keyf(p){var d=p.desc||'',b=/(\d[\d,]*)\s*beds/i.exec(d),a=/(\d[\d,]*)\s
   if(!f&&!b){var n=mass(p).filter(function(x){return x[0]}).length;if(n)r.push([n,L==='ar'?'مكونات رئيسية':'main elements'])}
   return '<div class="kf">'+r.map(function(x){return '<span><b>'+esc(x[0])+'</b> '+x[1]+'</span>'}).join('')+'</div>'}
 function pcard(p,i){var im=imgs(p);
-  return '<article class="pc"><div class="pv">'+(im.length?'<img src="'+im[0]+'" alt="'+esc(capt(im[0])||PA(p,'title'))+'" loading="lazy">'+(im.length>1?'<span class="cnt">'+im.length+' '+(L==='ar'&&im.length>10?'صورة':u('photos'))+'</span>':''):iso(p))+'</div><div class="pb"><h3><button type="button" data-p="'+i+'">'+esc(PA(p,'title'))+'</button></h3>'+keyf(p)+(PA(p,'role')?'<p class="rl"><b>'+u('role_')+':</b> '+esc(PA(p,'role'))+'</p>':'')+'<p>'+esc(PA(p,'desc'))+'</p><span class="more" aria-hidden="true">'+u('open')+'</span></div></article>'}
+  return '<article class="pc"><div class="pv">'+(im.length?'<img src="'+im[0]+'" alt="'+esc(capt(im[0])||PA(p,'title'))+'" loading="lazy">'+(im.length>1?'<span class="cnt">'+im.length+' '+(L==='ar'&&im.length>10?'صورة':u('photos'))+'</span>':''):iso(p))+'</div><div class="pb"><h3><button type="button" data-p="'+i+'">'+esc(PA(p,'title'))+'</button></h3>'+keyf(p)+'<span class="more" aria-hidden="true">'+u('open')+'</span></div></article>'}
 function acc(tag,label,id){return '<'+tag+'><button type="button" data-acc aria-expanded="false" aria-controls="'+id+'">'+label+'</button></'+tag+'>'}
 function tl(l){return l.map(function(x,i){var id='job'+i,more=x.desc||x.points&&x.points.length,h=esc(x.role);
   return '<div class="job'+(more?' acc':'')+'"><div class="jm"><span class="per">'+esc(x.period)+'</span></div><div>'+(more?acc('h3',h,id):'<h3>'+h+'</h3>')+'<p class="org">'+esc(x.org)+'</p>'+(more?'<div class="ab" id="'+id+'">'+(x.desc?'<p class="ds">'+esc(x.desc)+'</p>':'')+(x.points&&x.points.length?'<ul class="pts'+(x.points.length>5?' two':'')+'">'+x.points.map(function(p){return '<li>'+esc(p)+'</li>'}).join('')+'</ul>':'')+'</div>':'')+'</div></div>'}).join('')}
@@ -272,7 +272,7 @@ function save(b,n){var a=document.createElement('a');a.href=URL.createObjectURL(
 function vcf(){var li=link('https://www.linkedin'),n=D.name.split(' '),l=['BEGIN:VCARD','VERSION:3.0','N:'+n.slice(1).join(' ')+';'+n[0]+';;;','FN:'+D.name,'TITLE:MEP Engineer'].concat((D.links||[]).filter(function(x){return /^tel:/.test(x.url)}).map(function(x){return 'TEL;TYPE=CELL:'+x.url.slice(4)}),email()?['EMAIL:'+email()]:[],li?['URL:'+li.url]:[],['END:VCARD']);save(new Blob([l.join('\r\n')],{type:'text/vcard'}),'Hosam_Maher.vcf')}
 function cv(){
   if(G.makeCV)return makeCV();
-  var s=document.createElement('script');s.src='cv.js?v=361da4e1';s.onload=makeCV;s.onerror=function(){s.remove();toast(u('cvErr'))};document.head.appendChild(s)}
+  var s=document.createElement('script');s.src='cv.js?v=2f153870';s.onload=makeCV;s.onerror=function(){s.remove();toast(u('cvErr'))};document.head.appendChild(s)}
 function makeCV(){toast(u('cvWait'));G.makeCV({D:D,ar:L==='ar',A:A,PA:PA,t:T[L]}).catch(function(e){console.error(e);toast(u('cvErr'))})}
 /* called by load-site.js when the admin panel holds newer content */
 var wait=null;
