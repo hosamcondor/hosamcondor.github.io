@@ -9,6 +9,7 @@ sys:'Inside the building',sysk:'Choose a service to see the systems it covers, t
 layers:[['22 kV ring main unit','22/0.4 kV transformer','Main distribution board','Standby generator, ATS and essential riser','Normal riser and floor panels','Sockets and bed-head units'],['Fire alarm detectors','CCTV cameras','Data outlets and ELV room','Access control readers at doors'],['DIALux calculation','Ward and corridor luminaires','External lighting'],['Ducts and pipes checked against cable routes','Shop drawings and submittals','BOQ and site inspection']],
 lb:{rmu:'RMU 22 kV',tr:'Transformer',mdb:'MDB',gen:'Generator',ats:'ATS',rack:'ELV room',fp:'Floor panels',duct:'HVAC duct',pipe:'Plumbing',cctv:'CCTV'},
 proj:'Major projects',projk:'Healthcare, laboratory and governmental work with Massoud Consulting Group (MCG).',open:'Project details',none:'No projects yet.',prev:'Previous photo',next:'Next photo',illus:'Building drawings are illustrative, not to scale',parts:'What the project includes',similar:'Discuss a similar project',close:'Close',photos:'photos',
+fr:'Private projects',frk:'Freelance work for private clients.',cats:{res:'Residential',com:'Commercial',adm:'Offices',med:'Medical',ind:'Industrial',oth:'Other'},allc:'All',more:'Show all',less:'Show fewer',
 tools:'Quick electrical calculators',toolsk:'Two checks I run early in a design. Tap one to open it.',
 t1:'Load and voltage drop',t2:'Lighting (lumen method)',
 f:{kw:'Connected load',df:'Demand factor',pf:'Power factor',v:'Supply',len:'Cable length',s:'Cable size per phase',run:'Parallel runs',mat:'Conductor',src:'Supply comes from',L:'Room length',W:'Room width',lux:'Target level',lm:'Lumens per luminaire',uf:'Utilisation factor',mf:'Maintenance factor'},
@@ -26,6 +27,7 @@ sys:'داخل المبنى',sysk:'اختر خدمة لترى الأنظمة ال
 layers:[['لوحة ربط حلقي 22 ك.ف','محول 22/0.4 ك.ف','لوحة التوزيع الرئيسية','المولد الاحتياطي و ATS وصاعد الطوارئ','الصاعد العادي ولوحات الأدوار','المخارج ووحدات رأس السرير'],['كواشف إنذار الحريق','كاميرات المراقبة','مخارج البيانات وغرفة التيار الخفيف','قارئات التحكم في الدخول عند الأبواب'],['حسابات DIALux','إنارة العنابر والممرات','الإنارة الخارجية'],['مراجعة الدكت والمواسير مع مسارات الكابلات','اللوحات التنفيذية والاعتمادات','المقايسات والمعاينة بالموقع']],
 lb:{rmu:'RMU',tr:'المحول',mdb:'اللوحة الرئيسية',gen:'المولد',ats:'ATS',rack:'غرفة ELV',fp:'لوحات الأدوار',duct:'دكت التكييف',pipe:'الصحي',cctv:'كاميرا'},
 proj:'أهم المشاريع',projk:'مشاريع صحية ومعملية وحكومية مع مجموعة مسعود الاستشارية (MCG).',open:'تفاصيل المشروع',none:'لا توجد مشاريع بعد.',prev:'الصورة السابقة',next:'الصورة التالية',illus:'رسومات المباني توضيحية وليست بمقياس رسم',parts:'مكونات المشروع',similar:'ناقش مشروعًا مشابهًا',close:'إغلاق',photos:'صور',
+fr:'مشاريع خاصة',frk:'أعمال حرة نفذتها لعملاء من القطاع الخاص.',cats:{res:'سكني',com:'تجاري',adm:'إداري',med:'طبي',ind:'صناعي',oth:'أخرى'},allc:'الكل',more:'عرض الكل',less:'عرض أقل',
 tools:'حاسبات كهربائية سريعة',toolsk:'حسابان أبدأ بهما أي تصميم. اضغط على الحاسبة لفتحها.',
 t1:'الحمل وهبوط الجهد',t2:'الإنارة (طريقة اللومن)',
 f:{kw:'الحمل المركب',df:'معامل الطلب',pf:'معامل القدرة',v:'التغذية',len:'طول الكابل',s:'مقطع الكابل لكل فاز',run:'عدد الكابلات المتوازية',mat:'الموصل',src:'مصدر التغذية',L:'طول الغرفة',W:'عرض الغرفة',lux:'مستوى الإضاءة المطلوب',lm:'لومن الكشاف الواحد',uf:'معامل الاستخدام',mf:'معامل الصيانة'},
@@ -157,6 +159,17 @@ function keyf(p){var d=p.desc||'',b=/(\d[\d,]*)\s*beds/i.exec(d),a=/(\d[\d,]*)\s
   return '<div class="kf">'+r.map(function(x){return '<span><b>'+esc(x[0])+'</b> '+x[1]+'</span>'}).join('')+'</div>'}
 function pcard(p,i){var im=imgs(p);
   return '<article class="pc"><div class="pv">'+(im.length?'<img src="'+im[0]+'" alt="'+esc(capt(im[0])||PA(p,'title'))+'" loading="lazy">'+(im.length>1?'<span class="cnt">'+im.length+' '+(L==='ar'&&im.length>10?'صورة':u('photos'))+'</span>':''):iso(p))+'</div><div class="pb"><h3><button type="button" data-p="'+i+'">'+esc(PA(p,'title'))+'</button></h3>'+keyf(p)+'<span class="more" aria-hidden="true">'+u('open')+'</span></div></article>'}
+/* private projects: one short row each, filtered by type */
+var FC='',FA=false,FN=6;
+function area(x){return x.area?x.area+(/^[\d,.]+$/.test(x.area)?(L==='ar'?'\u00a0م²':'\u00a0m²'):''):''}
+function frow(o){var x=o.x,n=imgs(x).length,h='<span class="fm"><b>'+esc(PA(x,'title'))+'</b><span>'+[PA(x,'place'),PA(x,'work')].filter(Boolean).map(esc).join(' · ')+'</span></span><span class="fx">'+(n?'<span class="fp">'+n+' '+(L==='ar'&&n>10?'صورة':u('photos'))+'</span>':'')+[area(x),x.year].filter(Boolean).map(function(v){return '<span>'+esc(v)+'</span>'}).join('')+'</span>';
+  return '<li>'+(n?'<button type="button" class="fr" data-fr="'+o.i+'">'+h+'</button>':'<div class="fr">'+h+'</div>')+'</li>'}
+function flist(){var l=(D.freelance||[]).map(function(x,i){return {x:x,i:i}}),cs=Object.keys(u('cats')).filter(function(c){return l.some(function(o){return (o.x.cat||'oth')===c})});
+  if(cs.indexOf(FC)<0)FC='';
+  var v=l.filter(function(o){return !FC||(o.x.cat||'oth')===FC});
+  return (cs.length>1?'<div class="fc">'+[''].concat(cs).map(function(c){return '<button type="button" data-fc="'+c+'" aria-pressed="'+(c===FC)+'">'+(c?u('cats')[c]:u('allc'))+'</button>'}).join('')+'</div>':'')
+  +'<ul class="fl0">'+(FA?v:v.slice(0,FN)).map(frow).join('')+'</ul>'+(v.length>FN?'<button type="button" class="fa" data-fa>'+(FA?u('less'):u('more')+' ('+v.length+')')+'</button>':'')}
+function fitem(x){return {title:PA(x,'title'),desc:[PA(x,'place'),PA(x,'work'),area(x),x.year].filter(Boolean).join(' · '),images:x.images,gallery:x.gallery,plain:1}}
 function acc(tag,label,id){return '<'+tag+'><button type="button" data-acc aria-expanded="false" aria-controls="'+id+'">'+label+'</button></'+tag+'>'}
 function tl(l){return l.map(function(x,i){var id='job'+i,more=x.desc||x.points&&x.points.length,h=esc(x.role);
   return '<div class="job'+(more?' acc':'')+'"><div class="jm"><span class="per">'+esc(x.period)+'</span></div><div>'+(more?acc('h3',h,id):'<h3>'+h+'</h3>')+'<p class="org">'+esc(x.org)+'</p>'+(more?'<div class="ab" id="'+id+'">'+(x.desc?'<p class="ds">'+esc(x.desc)+'</p>':'')+(x.points&&x.points.length?'<ul class="pts'+(x.points.length>5?' two':'')+'">'+x.points.map(function(p){return '<li>'+esc(p)+'</li>'}).join('')+'</ul>':'')+'</div>':'')+'</div></div>'}).join('')}
@@ -176,6 +189,7 @@ function page(){
   +'<section id="systems" class="sys"><div class="w"><h2>'+t.sys+'</h2><p class="k">'+t.sysk+'</p><div class="sx" data-l="0"><div class="tabs" role="tablist" aria-orientation="vertical" aria-label="'+t.nav[0][1]+'">'
   +sv.map(function(s,i){var ly=t.layers[i];return '<button type="button" role="tab" id="tb'+i+'" aria-controls="xp" tabindex="'+(i?-1:0)+'" aria-selected="'+(i===0)+'" data-s="'+(i>3?'n':i)+'"><b>'+esc(s.t)+'</b><span>'+esc(s.d)+'</span></button>'}).join('')+'</div><div class="xr" role="tabpanel" id="xp" aria-labelledby="tb0">'+section()+'<div class="lgd">'+t.layers.map(function(l,i){return '<ul class="g'+i+'">'+l.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'}).join('')+'</div></div></div></div></section>'
   +'<section id="projects"><div class="w"><h2>'+t.proj+'</h2><p class="k">'+t.projk+'</p>'+(D.projects.length?'<div class="pg">'+D.projects.map(function(p,i){return [p,i]}).sort(function(a,b){return (imgs(b[0]).length>0)-(imgs(a[0]).length>0)||a[1]-b[1]}).map(function(x){return pcard(x[0],x[1])}).join('')+'</div><p class="nt">'+t.illus+'</p>':'<p>'+t.none+'</p>')+'</div></section>'
+  +((D.freelance||[]).length?'<section id="freelance"><div class="w"><h2>'+t.fr+'</h2><p class="k">'+t.frk+'</p><div id="fl">'+flist()+'</div></div></section>':'')
   +'<section id="tools" class="tint"><div class="w"><h2>'+t.tools+'</h2><p class="k">'+t.toolsk+'</p><div class="tg"><form class="calc" id="c1" novalidate><h3><button type="button" data-fold aria-expanded="false">'+t.t1+'</button></h3><div class="cb0"><div class="fg">'+fld('kw',250,'kW')+fld('df',.8,'')+fld('pf',.85,'')+sel('v',[[400,t.p3],[380,t.p3],[230,t.p1],[220,t.p1]].map(function(x){return [x[0],L==='ar'?x[0]+' ف، '+x[1]:x[0]+' V, '+x[1]]}),'380')+fld('len',80,'m')+sel('s',[1.5,2.5,4,6,10,16,25,35,50,70,95,120,150,185,240,300].map(function(x){return [x,x+(L==='ar'?' مم²':' mm²')]}),240)+fld('run',1,'',1)+sel('mat',[['cu',t.cu],['al',t.al]],'cu')+sel('src',[[0,t.srcs[0]],[1,t.srcs[1]]],1)+'</div><output id="o1" aria-live="polite"></output><p class="nt">'+t.note1+' '+t.pre+'</p></div></form>'
   +'<form class="calc" id="c2" novalidate><h3><button type="button" data-fold aria-expanded="false">'+t.t2+'</button></h3><div class="cb0"><div class="fg">'+fld('L',12,'m')+fld('W',8,'m')+sel('lux',t.rooms.map(function(r,i){return [i,r]}),4)+fld('lm',3600,'lm').replace('"fd"','"fd fu"')+fld('uf',.6,'')+fld('mf',.8,'')+'</div><output id="o2" aria-live="polite"></output><p class="nt">'+t.note2+' '+t.pre+'</p></div></form></div></div></section>'
   +'<section id="experience"><div class="w"><h2>'+t.exp+'</h2><p class="k wide">'+esc(A('bio'))+'</p>'+tl(A('experience')||[])+'</div></section>'
@@ -188,12 +202,12 @@ function page(){
 }
 function capLine(im,j){var c=capt(im[j]);return (c?esc(c)+' ':'')+'<bdi dir="ltr">'+(j+1)+' / '+im.length+'</bdi>'}
 function arrow(c,d,l){return '<button type="button" class="nv '+c+'" data-go="'+d+'" aria-label="'+l+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'}
-function detail(i,j){
-  var p=D.projects[i],im=imgs(p),t=T[L],w=wa(),ms=mass(p),li=ms.map(function(b,k){return b[0]?'<li'+(im.length?'':' tabindex="0" data-h="'+k+'"')+'>'+esc(b[L==='ar'?1:0])+'</li>':''}).join('');
+function detail(p,j){
+  var im=imgs(p),t=T[L],w=wa(),ms=p.plain?[]:mass(p),li=ms.map(function(b,k){return b[0]?'<li'+(im.length?'':' tabindex="0" data-h="'+k+'"')+'>'+esc(b[L==='ar'?1:0])+'</li>':''}).join('');
   return '<div class="dh"><h2 id="dgt">'+esc(PA(p,'title'))+'</h2><button type="button" class="ic" data-x aria-label="'+t.close+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg></button></div><div class="dv">'+(im.length?'<img id="big" src="'+im[j||0]+'" alt="'+esc(capt(im[j||0])||PA(p,'title'))+'">'+(im.length>1?arrow('pv',-1,t.prev)+arrow('nx',1,t.next):''):iso(p))+'</div>'+(im.length?'<p class="cap" id="cap" aria-live="polite">'+capLine(im,j||0)+'</p>':'')
   +(im.length>1?'<div class="tn">'+im.map(function(s,k){return '<button type="button" data-t="'+k+'" aria-label="'+esc(capt(s)||(k+1))+'"'+(k===(j||0)?' aria-current="true"':'')+'><img src="'+s+'" alt="" loading="lazy"></button>'}).join('')+'</div>':'')
-  +'<div class="db"><div>'+keyf(p)+(PA(p,'role')?'<h3 class="sm">'+t.role_+'</h3><p>'+esc(PA(p,'role'))+'</p>':'')+(PA(p,'scope').length?'<h3 class="sm">'+t.scope+'</h3><ul class="pts">'+PA(p,'scope').map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':'')+'<p class="ds">'+esc(PA(p,'desc'))+'</p>'+chips(PA(p,'tags'))+'</div>'+(li?'<div><h3 class="sm">'+t.parts+'</h3><ul class="pl">'+li+'</ul></div>':'')+'</div>'
-  +(im.length?'':'<p class="nt">'+t.illus+'</p>')+'<div class="act"><a class="btn" href="#contact" data-sim="'+i+'">'+t.similar+'</a></div>';
+  +'<div class="db"><div>'+(p.plain?'':keyf(p))+(PA(p,'role')?'<h3 class="sm">'+t.role_+'</h3><p>'+esc(PA(p,'role'))+'</p>':'')+(PA(p,'scope').length?'<h3 class="sm">'+t.scope+'</h3><ul class="pts">'+PA(p,'scope').map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':'')+'<p class="ds">'+esc(PA(p,'desc'))+'</p>'+chips(PA(p,'tags'))+'</div>'+(li?'<div><h3 class="sm">'+t.parts+'</h3><ul class="pl">'+li+'</ul></div>':'')+'</div>'
+  +(im.length?'':'<p class="nt">'+t.illus+'</p>')+'<div class="act"><a class="btn" href="#contact" data-sim>'+t.similar+'</a></div>';
 }
 G.SITE={T:T,render:function(d,l,p){D=d;L=l||'en';PH=p||{};return page()},iso:iso};
 if(typeof document==='undefined')return;
@@ -229,9 +243,10 @@ var spy;
 function ready(){if('IntersectionObserver' in window){if(spy)spy.disconnect();spy=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting)document.querySelectorAll('#nav a').forEach(function(a){a.toggleAttribute('data-on',a.hash==='#'+x.target.id)})})},{rootMargin:'-45% 0px -50% 0px'});document.querySelectorAll('main section[id]').forEach(function(s){spy.observe(s)})}
   load();light();var m=$('#me');if(m){var f=function(){m.remove()};if(m.complete&&!m.naturalWidth)f();else m.onerror=f}}
 function msg(){var t=T[L],x=$('#m-m').value.trim(),n=$('#m-n').value.trim();if(!x){$('#m-e').textContent=t.need;$('#m-m').focus();return null}$('#m-e').textContent='';return t.hi+'\n\n'+t.sb+': '+$('#m-t').value+'\n'+(n?t.nm+': '+n+'\n':'')+'\n'+x}
-function openP(i,j){var d=$('#dg');d.innerHTML=detail(i,j);d.dataset.i=i;d.dataset.j=j||0;if(!d.open)d.showModal();d.scrollTop=0}
-function showPhoto(j){var d=$('#dg'),im=imgs(D.projects[+d.dataset.i]);if(im.length<2)return;j=(j+im.length)%im.length;d.dataset.j=j;
-  var b=$('#big');b.src=im[j];b.alt=capt(im[j])||PA(D.projects[+d.dataset.i],'title');$('#cap').innerHTML=capLine(im,j);
+var CUR=null;
+function openP(p,j){var d=$('#dg');CUR=p;d.innerHTML=detail(p,j);d.dataset.j=j||0;if(!d.open)d.showModal();d.scrollTop=0}
+function showPhoto(j){var d=$('#dg'),im=imgs(CUR);if(im.length<2)return;j=(j+im.length)%im.length;d.dataset.j=j;
+  var b=$('#big');b.src=im[j];b.alt=capt(im[j])||PA(CUR,'title');$('#cap').innerHTML=capLine(im,j);
   d.querySelectorAll('[data-t]').forEach(function(x){if(+x.dataset.t===j){x.setAttribute('aria-current','true');var t=x.parentNode,a=x.getBoundingClientRect(),c=t.getBoundingClientRect();t.scrollLeft+=a.left+a.width/2-c.left-c.width/2}else x.removeAttribute('aria-current')});
   new Image().src=im[(j+1)%im.length]}
 /* the skills link should land on skills, not on closed headings */
@@ -240,11 +255,14 @@ function go(h){location.href=h}
 document.addEventListener('click',function(e){
   var c=function(s){return e.target.closest(s)},b;
   if(e.target.id==='dg'){e.target.close();return}
-  if(b=c('.pc'))return openP(+b.querySelector('[data-p]').dataset.p);
+  if(b=c('.pc'))return openP(D.projects[+b.querySelector('[data-p]').dataset.p]);
+  if(b=c('[data-fr]'))return openP(fitem(D.freelance[+b.dataset.fr]));
+  if(b=c('[data-fc]')){FC=b.dataset.fc;FA=false;$('#fl').innerHTML=flist();$('[data-fc="'+FC+'"]').focus({preventScroll:true});return}
+  if(c('[data-fa]')){FA=!FA;$('#fl').innerHTML=flist();$('[data-fa]').focus({preventScroll:!FA});return}
   if(c('[data-x]'))return $('#dg').close();
   if(b=c('[data-t]'))return showPhoto(+b.dataset.t);
   if(b=c('[data-go]'))return showPhoto(+$('#dg').dataset.j+ +b.dataset.go);
-  if(b=c('[data-sim]')){$('#dg').close();var p=D.projects[+b.dataset.sim];$('#m-m').value=(L==='ar'?'مشروع مشابه لـ ':'A project similar to ')+PA(p,'title')+'. ';setTimeout(function(){$('#m-m').focus({preventScroll:true})},700);return}
+  if(b=c('[data-sim]')){$('#dg').close();var p=CUR;$('#m-m').value=(L==='ar'?'مشروع مشابه لـ ':'A project similar to ')+PA(p,'title')+'. ';setTimeout(function(){$('#m-m').focus({preventScroll:true})},700);return}
   if(b=c('[data-s]')){document.querySelectorAll('[data-s]').forEach(function(x){x.setAttribute('aria-selected',x===b);x.tabIndex=x===b?0:-1});$('#xp').setAttribute('aria-labelledby',b.id);$('.sx').dataset.l=b.dataset.s;return}
   if(c('#mb')){var o=document.body.classList.toggle('mo');$('#mb').setAttribute('aria-expanded',o);return}
   if(c('#nav a')){document.body.classList.remove('mo');$('#mb').setAttribute('aria-expanded',false);reveal(c('#nav a').hash);return}
@@ -272,7 +290,7 @@ function save(b,n){var a=document.createElement('a');a.href=URL.createObjectURL(
 function vcf(){var li=link('https://www.linkedin'),n=D.name.split(' '),l=['BEGIN:VCARD','VERSION:3.0','N:'+n.slice(1).join(' ')+';'+n[0]+';;;','FN:'+D.name,'TITLE:MEP Engineer'].concat((D.links||[]).filter(function(x){return /^tel:/.test(x.url)}).map(function(x){return 'TEL;TYPE=CELL:'+x.url.slice(4)}),email()?['EMAIL:'+email()]:[],li?['URL:'+li.url]:[],['END:VCARD']);save(new Blob([l.join('\r\n')],{type:'text/vcard'}),'Hosam_Maher.vcf')}
 function cv(){
   if(G.makeCV)return makeCV();
-  var s=document.createElement('script');s.src='cv.js?v=2f153870';s.onload=makeCV;s.onerror=function(){s.remove();toast(u('cvErr'))};document.head.appendChild(s)}
+  var s=document.createElement('script');s.src='cv.js?v=744ba5d4';s.onload=makeCV;s.onerror=function(){s.remove();toast(u('cvErr'))};document.head.appendChild(s)}
 function makeCV(){toast(u('cvWait'));G.makeCV({D:D,ar:L==='ar',A:A,PA:PA,t:T[L]}).catch(function(e){console.error(e);toast(u('cvErr'))})}
 /* called by load-site.js when the admin panel holds newer content */
 var wait=null;

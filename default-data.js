@@ -1,5 +1,6 @@
 // Built-in copy of the site content: shown instantly while the saved content loads. After editing, run: node build.js
 window.DEFAULT_DATA = {
+ "freelance": [],
  "name": "Hosam Maher",
  "title": "MEP Engineer · 10th of Ramadan, Egypt",
  "bio": "MEP Engineer with 8+ years of experience in electrical power distribution, light current systems, and multidisciplinary coordination within large-scale healthcare, laboratory, and governmental projects. Experienced in electrical design, shop drawings preparation, load calculations, BOQ review, and site supervision. Strong knowledge of Egyptian Code and IEC standards.",
@@ -480,6 +481,10 @@ window.mergeData = function (saved) {
   var base = JSON.parse(JSON.stringify(window.DEFAULT_DATA)), byId = {};
   base.projects.forEach(function (p) { byId[p.id] = p });
   var d = Object.assign({}, base, saved ? upgrade(tidy(saved)) : {});
+  // Private projects: keep what was saved, and add built-in ones the saved copy has never seen.
+  var own = saved && saved.freelance || [], seen = saved && saved.frSeen || [];
+  d.freelance = own.concat(base.freelance.filter(function (x) { return seen.indexOf(x.id) < 0 && !own.some(function (y) { return y.id === x.id }) }));
+  d.frSeen = seen.concat(base.freelance.map(function (x) { return x.id }).filter(function (i) { return seen.indexOf(i) < 0 }));
   (d.projects || []).forEach(function (p) {
     var q = byId[p.id]; if (!q) return;
     ['title_ar', 'desc_ar', 'tags_ar'].forEach(function (k) { if (!p[k] || !p[k].length) p[k] = q[k] });

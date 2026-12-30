@@ -61,6 +61,7 @@ function build(doc, c) {
   items.forEach(function (i) { doc.textWithLink(i.s, cx, 86, { url: i.u }); cx += doc.getTextWidth(i.s) + 16 });
   y = 122; hd(t.summary); tx(A('bio'), 9.8); hd(t.exp); jobs(A('experience'));
   hd(t.proj); c.D.projects.forEach(function (p) { room(38); tx(PA(p, 'title'), 10.5, 'bold', NAVY); tx(PA(p, 'desc'), 9.5); if (PA(p, 'role')) tx(t.role_ + ': ' + PA(p, 'role'), 9.5, 'normal', GREY); y += 4 });
+  if ((c.D.freelance || []).length) { hd(t.fr); dots(c.D.freelance.map(function (x) { return [PA(x, 'title'), PA(x, 'place'), PA(x, 'work'), x.year].filter(Boolean).join(ar ? '، ' : ', ') })); y += 4 }
   hd(t.edu); jobs(A('education')); hd(t.tech); tx(A('skills').join(sep), 9.8); hd(t.certs); dots(A('certs'));
   hd(t.langs); tx(A('languages').join(sep), 9.8); if (A('info').length) { hd(t.info); tx(A('info').join(sep), 9.8) }
 }
