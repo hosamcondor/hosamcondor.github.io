@@ -268,20 +268,20 @@ window.DEFAULT_DATA = {
    "gallery": [
     "images/labs/01.webp",
     "images/labs/02.webp",
-    "images/labs/03.webp",
+    "images/labs/lab-03.webp",
     "images/labs/04.webp",
     "images/labs/05.webp",
     "images/labs/06.webp",
-    "images/labs/07.webp",
-    "images/labs/08.webp",
+    "images/labs/corridor-07.webp",
+    "images/labs/corridor-08.webp",
     "images/labs/09.webp",
     "images/labs/10.webp",
-    "images/labs/11.webp",
+    "images/labs/panels-11.webp",
     "images/labs/12.webp",
     "images/labs/13.webp"
    ],
    "id": "p4",
-   "title": "Central Laboratories Project, Badr City",
+   "title": "Central Laboratories, Ministry of Health, Badr City",
    "desc": "20,000 m². Main building (G+3), administrative building (G+3), storage building (G+1), chillers and substation buildings, underground tank.",
    "tags": [
     "Laboratory",
@@ -289,7 +289,7 @@ window.DEFAULT_DATA = {
     "MCG"
    ],
    "images": [],
-   "title_ar": "مشروع المعامل المركزية، مدينة بدر",
+   "title_ar": "المعامل المركزية لوزارة الصحة، مدينة بدر",
    "desc_ar": "20,000 م². مبنى رئيسي (أرضي + 3)، مبنى إداري (أرضي + 3)، مخازن (أرضي + 1)، مباني الشيلرات ومحطة المحولات، خزان أرضي.",
    "tags_ar": [
     "معامل",
@@ -488,7 +488,12 @@ function upgrade(d) {
     if (p.id !== 'p1') return;
     p.desc = String(p.desc || '').replace(/^400 beds/, '492 beds'); p.desc_ar = String(p.desc_ar || '').replace(/^400 سرير/, '492 سرير');
   });
-  d.rev = 2; return d;
+  if (!(d.rev >= 3)) (d.projects || []).forEach(function (p) {
+    if (p.id !== 'p4') return;
+    if (p.title === 'Central Laboratories Project, Badr City') p.title = 'Central Laboratories, Ministry of Health, Badr City';
+    if (p.title_ar === 'مشروع المعامل المركزية، مدينة بدر') p.title_ar = 'المعامل المركزية لوزارة الصحة، مدينة بدر';
+  });
+  d.rev = 3; return d;
 }
 window.DEFAULT_DATA = upgrade(tidy(window.DEFAULT_DATA));
 // Saved content wins; fields the saved copy does not have yet come from DEFAULT_DATA.
